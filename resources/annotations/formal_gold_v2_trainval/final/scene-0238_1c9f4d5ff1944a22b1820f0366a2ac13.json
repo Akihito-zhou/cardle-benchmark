@@ -1,0 +1,194 @@
+{
+  "annotation_metadata": {
+    "adjudication_status": "completed",
+    "annotation_notes": "",
+    "annotator_id": "00",
+    "chain_correct": true,
+    "gold_variables_reviewed": true,
+    "interventions_reviewed": true,
+    "policy_version": "v1_front_triplet",
+    "primary_factors_reviewed": true,
+    "review_source": "human_review_export_gpt54mini_1500",
+    "review_status": "reviewed"
+  },
+  "auto_review_metadata": {
+    "candidate_policy": "Auto-reviewed candidates are not human gold. Promote to reviewed only after human confirmation or an explicitly documented silver-label policy.",
+    "conflict_reasons": [
+      "action:yield!=vlm:stop",
+      "variable:pedestrian_crossing_status:unclear!=vlm:crossing",
+      "variable:vehicle_density:high!=vlm:medium",
+      "primary_factors:vehicle_density!=vlm:pedestrian_crossing_status"
+    ],
+    "conflict_severity": "major",
+    "created_at_utc": "2026-05-06T12:15:54.528309+00:00",
+    "needs_human_confirmation": true,
+    "recommended_review_action": "human_review_required",
+    "safe_fixes": [],
+    "source_draft_path": "resources\\annotations\\formal_v2_trainval\\drafts\\scene-0238_1c9f4d5ff1944a22b1820f0366a2ac13.json",
+    "triage_category": "major_conflict",
+    "vlm_backend": "openai",
+    "vlm_model_name": "gpt-5.4-mini",
+    "vlm_prediction_available": true
+  },
+  "contextual_factors": [
+    "scene_location",
+    "traffic_sign_state",
+    "vehicle_density"
+  ],
+  "dataset": "CARDLE-nuScenes",
+  "dataset_version": "v1.0-trainval",
+  "freeze_metadata": {
+    "materialized_at_utc": "2026-05-11T08:59:52.300800+00:00",
+    "set_id": "formal_gold_v2_trainval_gold500_20260511",
+    "set_type": "human_gold",
+    "source_export": "artifacts\\datasets\\formal_v2_trainval_1500_20260511\\gold\\human_gold_500.jsonl"
+  },
+  "gold_action": "yield",
+  "gold_variables": {
+    "adjacent_lane_blocked": false,
+    "front_obstacle_presence": false,
+    "pedestrian_crossing_status": "crossing",
+    "pedestrian_presence": true,
+    "scene_location": "boston-seaport",
+    "traffic_light_state": "none",
+    "traffic_sign_state": "other",
+    "two_wheeler_presence": false,
+    "vehicle_density": "high"
+  },
+  "interventions": [
+    {
+      "action_effect": "must_change",
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "expected_cf_action": "go",
+      "expected_changed_factors": [
+        "pedestrian_crossing_status",
+        "ego_action"
+      ],
+      "id": "iv_01_pedestrian_crossing_status",
+      "legality_rule_ids": [
+        "legality_pedestrian_removal",
+        "legality_coupled_updates"
+      ],
+      "notes": "Benchmark intervention generated from the frozen annotation state.",
+      "rationale_effect": "must_change",
+      "target_value": "none",
+      "variable_name": "pedestrian_crossing_status"
+    },
+    {
+      "action_effect": "must_change",
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "expected_cf_action": "go",
+      "expected_changed_factors": [
+        "pedestrian_presence",
+        "ego_action"
+      ],
+      "id": "iv_02_pedestrian_presence",
+      "legality_rule_ids": [
+        "legality_pedestrian_removal",
+        "legality_coupled_updates"
+      ],
+      "notes": "Benchmark intervention generated from the frozen annotation state.",
+      "rationale_effect": "must_change",
+      "target_value": false,
+      "variable_name": "pedestrian_presence"
+    }
+  ],
+  "prefill_metadata": {
+    "graph_builder_source": "heuristic_causal_graph_builder",
+    "intervention_source": "symbolic_rule_engine",
+    "sample_token": "1c9f4d5ff1944a22b1820f0366a2ac13",
+    "scene_token": "724957e51f464a9aa64a16458443786d",
+    "scene_type_source": "formal_sampling_policy_v1_structured_prefill",
+    "source_records": {
+      "modality_usage_in_current_prefill": {
+        "camera_pixels_used": false,
+        "lidar_points_used": false,
+        "note": "Current prefill is table-driven heuristics. Sensor file paths are kept only for manual review/traceability and are not parsed by a vision model yet.",
+        "radar_points_used": false,
+        "used_inputs": [
+          "sample/sample_annotation category statistics",
+          "sample_data + ego_pose for ego-reference distance",
+          "log location metadata"
+        ]
+      },
+      "official_table_files": {
+        "ego_pose": "data/raw/nuscenes/v1.0-trainval/ego_pose.json",
+        "log": "data/raw/nuscenes/v1.0-trainval/log.json",
+        "sample": "data/raw/nuscenes/v1.0-trainval/sample.json",
+        "sample_annotation": "data/raw/nuscenes/v1.0-trainval/sample_annotation.json",
+        "sample_data": "data/raw/nuscenes/v1.0-trainval/sample_data.json",
+        "scene": "data/raw/nuscenes/v1.0-trainval/scene.json"
+      },
+      "raw_tokens": {
+        "log_token": "3313a6a85b264e4c86ee44d6e6329cf3",
+        "sample_token": "1c9f4d5ff1944a22b1820f0366a2ac13",
+        "scene_token": "724957e51f464a9aa64a16458443786d"
+      },
+      "sensor_files": {
+        "CAM_FRONT": "data\\raw\\nuscenes\\samples\\CAM_FRONT\\n008-2018-07-27-12-07-38-0400__CAM_FRONT__1532708649162404.jpg",
+        "CAM_FRONT_LEFT": "data\\raw\\nuscenes\\samples\\CAM_FRONT_LEFT\\n008-2018-07-27-12-07-38-0400__CAM_FRONT_LEFT__1532708649154799.jpg",
+        "CAM_FRONT_RIGHT": "data\\raw\\nuscenes\\samples\\CAM_FRONT_RIGHT\\n008-2018-07-27-12-07-38-0400__CAM_FRONT_RIGHT__1532708649170482.jpg",
+        "LIDAR_TOP": "data\\raw\\nuscenes\\samples\\LIDAR_TOP\\n008-2018-07-27-12-07-38-0400__LIDAR_TOP__1532708649198803.pcd.bin"
+      },
+      "structured_object_prior": {
+        "derived_features": {
+          "closest_barrier_distance_m": null,
+          "closest_corridor_vehicle_distance_m": 4.033978594117699,
+          "closest_front_vehicle_distance_m": 4.033978594117699,
+          "closest_pedestrian_distance_m": 3.2809849410743754,
+          "closest_vehicle_distance_m": 3.5639642118997776,
+          "ego_corridor_vehicle_count_30m": 2,
+          "front_vehicle_count_30m": 3,
+          "has_two_wheeler": true,
+          "near_vehicle_count_20m": 8,
+          "objects_within_20m": 16,
+          "sample_annotation_count": 52,
+          "traffic_light_state": "unknown"
+        },
+        "object_summary": {
+          "barrier_count": 0,
+          "bicycle_count": 4,
+          "category_counts": {
+            "human.pedestrian.adult": 34,
+            "human.pedestrian.stroller": 1,
+            "vehicle.bicycle": 3,
+            "vehicle.car": 10,
+            "vehicle.motorcycle": 1,
+            "vehicle.trailer": 1,
+            "vehicle.truck": 2
+          },
+          "pedestrian_count": 35,
+          "vehicle_count": 17
+        },
+        "source": "nuscenes_adapter_table_geometry_v1",
+        "usage_policy": "Auxiliary structured prior for object presence, distances, and ego-corridor traffic density. Traffic-light state remains a visual judgement and must not be copied from this prior."
+      }
+    }
+  },
+  "primary_factors": [
+    "pedestrian_presence",
+    "pedestrian_crossing_status"
+  ],
+  "sample_id": "scene-0238:1c9f4d5ff1944a22b1820f0366a2ac13",
+  "sampling_metadata": {
+    "needs_human_stratum_confirmation": true,
+    "policy": "formal_trainval_scaled_sampling_policy_v1",
+    "policy_doc": "docs/pre_work/research_plan/formal_trainval_scaled_sampling_policy_v1.md",
+    "primary_sampling_stratum": "pedestrian_crossing_or_near_path",
+    "secondary_sampling_tags": [
+      "front_obstacle_or_lead_vehicle_constraint",
+      "parked_vehicle_or_occlusion_context",
+      "pedestrian_crossing_or_near_path",
+      "two_wheeler_presence"
+    ],
+    "selection_seed": 2026
+  },
+  "scene_name": "scene-0238",
+  "scene_type": "pedestrian_interaction",
+  "schema_id": "cardle_gold_causal_factor_schema_v1",
+  "split": "val"
+}

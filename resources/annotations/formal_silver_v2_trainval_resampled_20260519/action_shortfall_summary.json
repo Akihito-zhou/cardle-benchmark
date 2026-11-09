@@ -1,0 +1,36 @@
+{
+  "action_shortfalls": {
+    "stop": 179,
+    "yield": 87
+  },
+  "api_prediction_count": 650,
+  "duplicate_prediction_count": 0,
+  "final_action_counts": {
+    "go": 786,
+    "stop": 121,
+    "yield": 93
+  },
+  "invalid_api_prediction_count": 0,
+  "kept_action_counts": {
+    "go": 520,
+    "stop": 40,
+    "yield": 22
+  },
+  "max_possible_final_action_counts": {
+    "go": 1018,
+    "stop": 121,
+    "yield": 93
+  },
+  "message": "Run more API queue rows or pass --allow-action-shortfall explicitly.",
+  "target_action_counts": {
+    "go": 520,
+    "stop": 300,
+    "yield": 180
+  },
+  "valid_api_action_counts": {
+    "go": 498,
+    "stop": 81,
+    "yield": 71
+  },
+  "valid_api_prediction_count": 650
+}

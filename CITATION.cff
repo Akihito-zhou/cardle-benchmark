@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: "If you use CARDLE, please cite the paper and the nuScenes dataset."
+title: "CARDLE: A Prior-Controlled Benchmark for Verifying Supplied Structure Use in Graph-Conditioned Driving VLMs"
+abstract: >-
+  CARDLE tests whether a vision-language model's answer actually responds to the
+  decision information supplied in its prompt. Each human-reviewed nuScenes
+  record is asked four ways -- with no package, with the action rules only, with
+  the correct package (rules, reviewed decision graph, and reading
+  instructions), and with a package whose deciding role or gate has been
+  changed -- while the driving case itself stays fixed. Every record is
+  masked with per-record neutral tokens so familiar words cannot reveal the
+  answer, and a fixed program computes the required answer from each package.
+  Companion experiments score building the graph from camera views and writing
+  advice from a reviewed graph. The same four-prompt test is replicated on
+  MetaQA, ProofWriter, and CLUTRR. CARDLE measures supplied-structure use, not
+  general causal reasoning and not driving safety.
+type: software
+version: "0.1.0"
+date-released: "2026-06-14"
+license: MIT
+repository-code: "https://github.com/Akihito-zhou/cardle-benchmark"
+keywords:
+  - counterfactual explanations
+  - decision graphs
+  - supplied-structure use
+  - driving scenes
+  - vision-language models
+  - benchmark evaluation
+# TODO: add orcid: "https://orcid.org/..." for each author.
+authors:
+  - family-names: "Zhou"
+    given-names: "Bin"
+    affiliation: "Kyushu University"
+  - family-names: "Mine"
+    given-names: "Tsunenori"
+    affiliation: "Kyushu University"
+  - family-names: "Arakawa"
+    given-names: "Yutaka"
+    affiliation: "Kyushu University"
+preferred-citation:
+  type: conference-paper
+  title: "CARDLE: A Prior-Controlled Benchmark for Verifying Supplied Structure Use in Graph-Conditioned Driving VLMs"
+  authors:
+    - family-names: "Zhou"
+      given-names: "Bin"
+    - family-names: "Mine"
+      given-names: "Tsunenori"
+    - family-names: "Arakawa"
+      given-names: "Yutaka"
+  collection-title: "Proceedings of the 20th ACM International Conference on Web Search and Data Mining (WSDM '27)"
+  conference:
+    name: "WSDM '27"
+    city: "Hong Kong"
+    country: "CN"
+    date-start: "2027-02-15"
+    date-end: "2027-02-19"
+  publisher:
+    name: "ACM"
+  year: 2027
+  # TODO: add doi and pages once ACM assigns them.

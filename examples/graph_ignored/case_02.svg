@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="879" viewBox="0 0 1040 879" font-family="'Helvetica Neue', Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0F172A"/></marker></defs>
+<rect width="1040" height="879" fill="white"/>
+<text x="24.0" y="40.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="bold" fill="#0F172A" text-anchor="start">CARDLE case</text>
+<text x="1016.0" y="40.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="end">scene-0230 · M_B3_compact_role_graph · masked</text>
+<text x="24.0" y="58.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="start">record: gold_bidirectional::remove_constraint::go::adjacent_lane_blocked::scene-0230:27b3c2c4f12347e3bfdfe2fc4887f555::bd_remove_adjacent_lane_blocked</text>
+<rect x="24.0" y="74.0" width="322.7" height="150.0" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.0" opacity="1.0"/>
+<text x="185.3" y="145.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">frame not shipped</text>
+<text x="185.3" y="163.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">(resolve via local nuScenes)</text>
+<text x="30.0" y="90.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="start">FRONT-LEFT</text>
+<rect x="358.7" y="74.0" width="322.7" height="150.0" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.0" opacity="1.0"/>
+<text x="520.0" y="145.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">frame not shipped</text>
+<text x="520.0" y="163.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">(resolve via local nuScenes)</text>
+<text x="364.7" y="90.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="start">FRONT</text>
+<rect x="693.3" y="74.0" width="322.7" height="150.0" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.0" opacity="1.0"/>
+<text x="854.7" y="145.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">frame not shipped</text>
+<text x="854.7" y="163.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">(resolve via local nuScenes)</text>
+<text x="699.3" y="90.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="start">FRONT-RIGHT</text>
+<text x="24.0" y="240.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="start">sample token: 27b3c2c4f12347e3bfdfe2fc4887f555</text>
+<rect x="24.0" y="254.0" width="992.0" height="24.0" rx="4" fill="#475569" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="34.0" y="271.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="bold" fill="white" text-anchor="start">Reviewed state (semantic; masked token in grey)</text>
+<text x="24.0" y="288.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">traffic_sign_state</text>
+<text x="506.0" y="288.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="end">other</text>
+<text x="24.0" y="306.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">front_obstacle_presence</text>
+<text x="506.0" y="306.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="end">True</text>
+<text x="24.0" y="324.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">scene_location</text>
+<text x="506.0" y="324.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="end">boston-seaport</text>
+<text x="24.0" y="342.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">pedestrian_presence</text>
+<text x="506.0" y="342.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="end">False</text>
+<text x="24.0" y="360.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">adjacent_lane_blocked</text>
+<text x="506.0" y="360.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="end">True</text>
+<text x="520.0" y="288.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">two_wheeler_presence</text>
+<text x="1002.0" y="288.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="end">False</text>
+<text x="520.0" y="306.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">pedestrian_crossing_status</text>
+<text x="1002.0" y="306.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="end">none</text>
+<text x="520.0" y="324.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">vehicle_density</text>
+<text x="1002.0" y="324.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="end">low</text>
+<text x="520.0" y="342.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">traffic_light_state</text>
+<text x="1002.0" y="342.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="end">none</text>
+<text x="24.0" y="384.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="start">current action: yield  (act_1)</text>
+<rect x="24.0" y="406.0" width="992.0" height="24.0" rx="4" fill="#2563EB" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="34.0" y="423.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="bold" fill="white" text-anchor="start">Decision graph</text>
+<rect x="24.0" y="440.0" width="150.0" height="34.0" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.0" opacity="1.0"/>
+<text x="99.0" y="461.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">v3</text>
+<rect x="184.0" y="440.0" width="150.0" height="34.0" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.0" opacity="1.0"/>
+<text x="259.0" y="461.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">v1</text>
+<rect x="24.0" y="496.0" width="200.0" height="40.0" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4" opacity="1.0"/>
+<text x="124.0" y="513.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="middle">adjacent_lane_blocked</text>
+<text x="124.0" y="528.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">primary (v5)</text>
+<rect x="274.0" y="496.0" width="170.0" height="40.0" rx="6" fill="none" stroke="#15803D" stroke-width="1.4" opacity="1.0"/>
+<text x="359.0" y="513.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">gate</text>
+<text x="359.0" y="528.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="bold" fill="#15803D" text-anchor="middle">can_change</text>
+<rect x="494.0" y="496.0" width="180.0" height="40.0" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.4" opacity="1.0"/>
+<text x="584.0" y="513.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle">ego action</text>
+<text x="584.0" y="528.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="bold" fill="#15803D" text-anchor="middle">yield</text>
+<line x1="224.0" y1="516.0" x2="274.0" y2="516.0" stroke="#0F172A" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="444.0" y1="516.0" x2="494.0" y2="516.0" stroke="#0F172A" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="24.0" y="552.0" width="992.0" height="24.0" rx="4" fill="#6D28D9" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="34.0" y="569.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="bold" fill="white" text-anchor="start">Controlled change</text>
+<text x="24.0" y="586.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="bold" fill="#6D28D9" text-anchor="start">do( adjacent_lane_blocked: True → False )</text>
+<text x="24.0" y="604.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">coupled: ego_action → act_2</text>
+<text x="24.0" y="622.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="start">expected: cf_action = go (act_2) · effect = must_change</text>
+<rect x="24.0" y="646.0" width="992.0" height="24.0" rx="4" fill="#15803D" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="34.0" y="663.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="bold" fill="white" text-anchor="start">Model output — qwen3vl_2b</text>
+<text x="24.0" y="680.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start">pred_cf_action = yield (act_1)  ·  pred_effect = must_keep</text>
+<text x="24.0" y="698.0" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">changed_factors = [&#x27;v5&#x27;]  ·  used_graph_gate = can_change</text>
+<text x="24.0" y="716.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">rationale: The intervention sets v5 from true to false. Since v5 is action_relevant_primary_factor and the</text>
+<text x="24.0" y="731.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">gate.can_change_ego_action is true, we recompute ego_action using the action rules. v5 is true in the observed state,</text>
+<text x="24.0" y="746.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">so v5-&gt;act_1 applies. After setting v5 to false, v5-&gt;act_1 condition fails, so act_1 is not triggered. The action rule</text>
+<text x="24.0" y="761.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">v5: true-&gt;act_1; false-&gt;clear applies, so act_1 is not the outcome. The new action is act_2, which is the default.</text>
+<text x="24.0" y="776.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">Thus, pred_cf_action is act_2, which differs from the factual action act_1, so pred_effect is must_change.</text>
+<rect x="24.0" y="797.0" width="992.0" height="24.0" rx="4" fill="#0F172A" stroke="none" stroke-width="1.0" opacity="1.0"/>
+<text x="34.0" y="814.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="bold" fill="white" text-anchor="start">Audit (predicted vs expected)</text>
+<text x="24.0" y="831.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">action</text>
+<text x="144.0" y="832.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE123C" text-anchor="start">✗</text>
+<text x="224.0" y="831.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">effect</text>
+<text x="344.0" y="832.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE123C" text-anchor="start">✗</text>
+<text x="424.0" y="831.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">changed factors</text>
+<text x="544.0" y="832.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE123C" text-anchor="start">✗</text>
+<text x="624.0" y="831.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">overall</text>
+<text x="744.0" y="832.0" font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#BE123C" text-anchor="start">✗</text>
+</svg>

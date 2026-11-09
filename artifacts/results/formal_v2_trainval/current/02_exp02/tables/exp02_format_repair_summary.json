@@ -1,0 +1,523 @@
+{
+  "files": [
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B2_direct_state/predictions_internvl35_2b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B2_direct_state/predictions_internvl35_8b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B2_direct_state/predictions_qwen3vl_2b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B3_compact_role_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 5,
+      "parse_error_after": 0,
+      "format_repaired_count": 5,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B3_compact_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B3_compact_role_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 7,
+      "parse_error_after": 0,
+      "format_repaired_count": 7,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B3_lite_role_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B3_lite_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B3_lite_role_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B4_natural_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B4_natural_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B4_natural_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B5_shuffled_compact_role_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 71,
+      "parse_error_after": 0,
+      "format_repaired_count": 71,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B5_shuffled_compact_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B5_shuffled_compact_role_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 1,
+      "parse_error_after": 0,
+      "format_repaired_count": 1,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B6_contradictory_compact_role_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 1,
+      "parse_error_after": 0,
+      "format_repaired_count": 1,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B6_contradictory_compact_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B6_contradictory_compact_role_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 424,
+      "parse_error_before": 19,
+      "parse_error_after": 0,
+      "format_repaired_count": 19,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_bidirectional_20260519/B2_direct_state/predictions_internvl35_8b.jsonl",
+      "record_count": 180,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_bidirectional_20260519/B3_compact_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 180,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_bidirectional_20260519/B6_contradictory_compact_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 180,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B2_direct_state/predictions_internvl35_2b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B2_direct_state/predictions_internvl35_8b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B2_direct_state/predictions_qwen3vl_2b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B3_compact_role_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 8,
+      "parse_error_after": 0,
+      "format_repaired_count": 8,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B3_compact_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B3_compact_role_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 40,
+      "parse_error_after": 0,
+      "format_repaired_count": 40,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B3_lite_role_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B3_lite_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B3_lite_role_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B4_natural_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B4_natural_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B4_natural_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B5_shuffled_compact_role_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 189,
+      "parse_error_after": 0,
+      "format_repaired_count": 189,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B5_shuffled_compact_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B5_shuffled_compact_role_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 14,
+      "parse_error_after": 0,
+      "format_repaired_count": 14,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B6_contradictory_compact_role_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 4,
+      "parse_error_after": 0,
+      "format_repaired_count": 4,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B6_contradictory_compact_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B6_contradictory_compact_role_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 7,
+      "parse_error_after": 0,
+      "format_repaired_count": 7,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B2_direct_state/predictions_internvl35_2b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B2_direct_state/predictions_internvl35_8b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B2_direct_state/predictions_qwen3vl_2b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B3_compact_role_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B3_compact_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B3_compact_role_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 2,
+      "parse_error_after": 0,
+      "format_repaired_count": 2,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B3_lite_role_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B3_lite_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B3_lite_role_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B4_natural_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B4_natural_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B4_natural_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B5_shuffled_compact_role_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 45,
+      "parse_error_after": 0,
+      "format_repaired_count": 45,
+      "unrepaired_count": 0,
+      "written": true
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B5_shuffled_compact_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B5_shuffled_compact_role_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B6_contradictory_compact_role_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B6_contradictory_compact_role_graph/predictions_internvl35_8b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    },
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B6_contradictory_compact_role_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 7,
+      "parse_error_after": 0,
+      "format_repaired_count": 7,
+      "unrepaired_count": 0,
+      "written": true
+    }
+  ],
+  "file_count": 57,
+  "record_count": 28566,
+  "parse_error_before": 420,
+  "parse_error_after": 0,
+  "format_repaired_count": 420,
+  "unrepaired_count": 0
+}

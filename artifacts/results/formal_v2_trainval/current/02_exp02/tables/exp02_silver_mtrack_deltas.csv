@@ -1,0 +1,4 @@
+model,delta_name,condition,baseline,n_common,condition_accuracy,baseline_accuracy,delta,bootstrap_ci_low,bootstrap_ci_high,mcnemar_condition_only,mcnemar_baseline_only,mcnemar_exact_p
+internvl35_8b,graph_necessity_gap,M_B3_compact_role_graph,M_B2a_state_only_no_rules,262,0.6336,0.3588,0.2748,0.1718,0.3740,135,63,0.0000
+qwen3vl_8b,graph_necessity_gap,M_B3_compact_role_graph,M_B2a_state_only_no_rules,262,0.9504,0.3626,0.5878,0.5267,0.6489,156,2,0.0000
+varco2_14b,graph_necessity_gap,M_B3_compact_role_graph,M_B2a_state_only_no_rules,262,0.9046,0.3626,0.5420,0.4809,0.5992,142,0,0.0000

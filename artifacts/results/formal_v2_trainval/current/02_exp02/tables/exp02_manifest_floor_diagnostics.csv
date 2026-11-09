@@ -1,0 +1,7 @@
+manifest,status,record_count,expected_answer_distribution,majority_class,majority_accuracy,always_factual_accuracy,always_go_accuracy,max_trivial_floor,majority_gate_0.40
+gold500_hard_v2,active,312,go:120 stop:120 yield:72,go,0.3846,0.4231,0.3846,0.4231,pass
+gold500_masked_track_v2,active,312,act_1:95 act_2:113 act_3:104,act_2,0.3622,0.4231,0.0000,0.4231,pass
+silver1000_hard_v2,active,262,go:102 stop:100 yield:60,go,0.3893,0.3626,0.3893,0.3893,pass
+silver1000_masked_track,active,262,act_1:97 act_2:78 act_3:87,act_1,0.3702,0.3626,0.0000,0.3702,pass
+gold500_hard_v1_superseded,superseded_degenerate,200,go:200,go,1.0000,0.5000,1.0000,1.0000,FAIL
+gold500_formal_matrix_pool_superseded,superseded_degenerate,424,go:424,go,1.0000,0.6061,1.0000,1.0000,FAIL

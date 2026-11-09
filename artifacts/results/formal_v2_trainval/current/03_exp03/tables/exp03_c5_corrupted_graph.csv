@@ -1,0 +1,5 @@
+label,group,n,faithfulness_to_input,faithfulness_wilson_low,faithfulness_wilson_high,world_correctness,other_action_rate
+internvl35_8b_c5b_limit0,overall,581,0.9845,0.9708,0.9918,0.0086,0.0069
+internvl35_8b_c5b_limit0,go->stop,257,1.0000,0.9853,1.0000,0.0000,0.0000
+internvl35_8b_c5b_limit0,stop->yield,193,0.9637,0.9270,0.9823,0.0259,0.0104
+internvl35_8b_c5b_limit0,yield->go,131,0.9847,0.9460,0.9958,0.0000,0.0153

@@ -1,0 +1,15 @@
+dataset:
+  nuscenes_root: data/raw/nuscenes
+  nuscenes_version: v1.0-trainval
+
+resources:
+  splits_dir: resources/splits
+  evaluation_dir: resources/evaluation
+
+artifacts:
+  runs_dir: artifacts/runs
+  setup_smoke_dir: artifacts/runs/setup_smoke
+
+data_products:
+  interim_dir: data/interim
+  processed_dir: data/processed

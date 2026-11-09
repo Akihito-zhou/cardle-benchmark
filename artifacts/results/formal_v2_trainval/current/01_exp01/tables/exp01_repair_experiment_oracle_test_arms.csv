@@ -1,0 +1,5 @@
+arm,n_errors,answered,parse_failures,recovered,recovery_rate,recovery_wilson_low,recovery_wilson_high,net_accuracy
+no_repair,167,167,0,0,0.0000,0.0000,0.0000,0.6660
+targeted,167,167,0,59,0.3533,0.2848,0.4283,0.7840
+random,167,167,0,24,0.1437,0.0985,0.2049,0.7140
+full,167,167,0,131,0.7844,0.7160,0.8400,0.9280

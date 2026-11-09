@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cardle"
+version = "0.1.0"
+description = "CARDLE: a prior-controlled benchmark for supplied structure use in driving VLMs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Bin Zhou" }, { name = "Tsunenori Mine" }, { name = "Yutaka Arakawa" }]
+keywords = [
+    "counterfactual-explanations", "decision-graphs", "driving-scenes",
+    "vision-language-models", "benchmark", "nuscenes",
+]
+
+# Core dependencies for the deterministic benchmark (annotation handling,
+# manifests, metrics, tables). Versions track environment.yml; loosened to
+# minimums so the package installs broadly. For exact reproduction use
+# environment.yml.
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.3",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.7",
+    "scipy>=1.15",
+    "shapely>=2.0",
+    "matplotlib>=3.10",
+    "tqdm>=4.67",
+    "nuscenes-devkit>=1.2",
+    "opencv-python-headless>=4.11",
+    "pycocotools>=2.0",
+]
+
+[project.optional-dependencies]
+# VLM inference (running models over scenes); heavy, GPU-oriented.
+vlm = [
+    "torch>=2.11",
+    "torchvision>=0.26",
+    "transformers>=5.6",
+    "accelerate>=1.13",
+    "safetensors>=0.7",
+]
+# Notebooks / interactive analysis.
+dev = ["ipykernel>=7.2", "jupyterlab>=4.5"]
+
+[project.scripts]
+cardle = "cardle.cli.main:main"
+
+[project.urls]
+# TODO: restore the de-anonymized repository URL on publication (anonymized for review).
+Repository = "https://github.com/Akihito-zhou/cardle-benchmark"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["cardle*"]

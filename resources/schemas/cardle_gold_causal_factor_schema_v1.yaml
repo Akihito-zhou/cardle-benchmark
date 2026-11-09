@@ -1,0 +1,419 @@
+schema:
+  id: cardle_gold_causal_factor_schema_v1
+  version: 1.1
+  status: pilot_refined_for_layered_graph_review
+  purpose: >
+    Define the gold causal variables, value spaces, annotation rules, and
+    intervention boundaries used to evaluate structured causal graphs in CARDLE.
+  scope:
+    dataset_phase: nuscenes_mini_pilot
+    task_scope:
+      - factual_action_explanation
+      - symbolic_counterfactual_intervention
+      - intervention_conditioned_verification
+    notes:
+      - Version 1.1 keeps the core gold variables stable while adding an extensible contextual-event registry.
+      - The schema is designed for evaluation and annotation, not for causal discovery from raw data.
+      - The current version prioritizes variables that are recoverable from nuScenes structured metadata plus light human review.
+      - Long-tail driving context should be recorded as contextual events unless it repeatedly becomes an action-critical primary factor.
+
+actions:
+  ego_action:
+    allowed_values:
+      - go
+      - stop
+      - yield
+    description: Gold action label used by the CARDLE benchmark.
+
+scene_types:
+  allowed_values:
+    - normal_driving
+    - traffic_light_interaction
+    - traffic_sign_interaction
+    - pedestrian_interaction
+    - frontal_obstacle_interaction
+    - adjacent_lane_interaction
+    - mixed_interaction
+  description: High-level scene family used for subgroup analysis and intervention legality checks.
+
+variables:
+  - name: pedestrian_presence
+    role: core_action_factor
+    data_type: boolean
+    allowed_values:
+      - true
+      - false
+    description: Whether any pedestrian is visible in the front-triplet scene.
+    current_source:
+      prefill: structured_metadata_plus_distance_heuristic
+      final_gold: human_validated
+    annotation_rule: >
+      Mark true when at least one pedestrian is visible, including pedestrians
+      on sidewalks or other non-conflicting areas. Ego-path relevance is not
+      encoded here; use `pedestrian_crossing_status` to indicate whether the
+      pedestrian is waiting, crossing, unclear, or not interacting with the ego path.
+    intervention_support: editable
+    canonical_intervention:
+      variable_name: pedestrian_presence
+      target_value: false
+      expected_action_effect: must_change
+
+  - name: pedestrian_crossing_status
+    role: core_action_factor
+    data_type: categorical
+    allowed_values:
+      - none
+      - waiting
+      - crossing
+      - unclear
+    description: Fine-grained pedestrian state for cases where simple presence is insufficient.
+    current_source:
+      prefill: none
+      final_gold: human_validated
+    annotation_rule: >
+      Use `crossing` only when the pedestrian is already in or clearly entering
+      the ego path. Use `waiting` when the pedestrian is near the crossing area
+      but not yet committed. Use `unclear` when the scene evidence is insufficient.
+    intervention_support: editable_with_review
+
+  - name: traffic_light_state
+    role: core_action_factor
+    data_type: categorical
+    allowed_values:
+      - red
+      - yellow
+      - green
+      - none
+      - unknown
+    description: Traffic-light state relevant to the ego vehicle.
+    current_source:
+      prefill: unknown_placeholder
+      final_gold: human_validated_or_external_detector
+    annotation_rule: >
+      Use `none` when no relevant traffic light governs the ego decision. Use
+      `unknown` only when a relevant signal likely exists but the state cannot
+      be determined reliably from the available evidence.
+    intervention_support: editable
+    canonical_intervention:
+      variable_name: traffic_light_state
+      target_value: green
+      expected_action_effect: must_change
+
+  - name: traffic_sign_state
+    role: core_action_factor
+    data_type: categorical
+    allowed_values:
+      - none
+      - stop
+      - slow
+      - construction
+      - other
+      - unknown
+    description: Ego-relevant traffic sign state visible in the front-triplet scene.
+    current_source:
+      prefill: visual_gpt_api
+      final_gold: human_validated
+    annotation_rule: >
+      Use `stop` when an ego-controlling STOP sign is visible, including signs
+      visible in side-front cameras if they apply to the ego path. Use `slow` or
+      `construction` when the sign is visible and relevant to the ego driving
+      context. Use `other` for visible relevant signs that do not fit the main
+      categories. Use `none` when no relevant traffic sign is visible, and
+      `unknown` only when a relevant sign is visible or strongly implied but
+      cannot be read reliably.
+    intervention_support: editable_with_review
+    canonical_intervention:
+      variable_name: traffic_sign_state
+      target_value: none
+      expected_action_effect: must_change
+
+  - name: front_obstacle_presence
+    role: core_action_factor
+    data_type: boolean
+    allowed_values:
+      - true
+      - false
+    description: Whether a frontal obstacle or barrier causally blocks forward motion.
+    current_source:
+      prefill: structured_annotation_plus_distance_heuristic
+      final_gold: human_validated
+    annotation_rule: >
+      Mark true only when the obstacle is in the ego vehicle's effective path
+      or sufficiently close that it justifies stopping or yielding. Legal
+      cross traffic, parked roadside vehicles, and parking-lot vehicles are not
+      front obstacles unless they occupy or block the ego driving corridor.
+    intervention_support: editable
+    canonical_intervention:
+      variable_name: front_obstacle_presence
+      target_value: false
+      expected_action_effect: must_change
+
+  - name: adjacent_lane_blocked
+    role: core_action_factor
+    data_type: boolean
+    allowed_values:
+      - true
+      - false
+    description: Whether the adjacent lane needed for a maneuver is blocked.
+    current_source:
+      prefill: none
+      final_gold: human_validated
+    annotation_rule: >
+      Use only for adjacent-lane interaction scenes. Mark true when the lane
+      relevant to the hypothetical maneuver is occupied or otherwise unavailable.
+    intervention_support: editable_with_review
+
+  - name: vehicle_density
+    role: contextual_factor
+    data_type: categorical
+    allowed_values:
+      - low
+      - medium
+      - high
+    description: Visible vehicle density around the ego vehicle in the front-triplet view.
+    current_source:
+      prefill: structured_count_heuristic
+      final_gold: human_validated
+    annotation_rule: >
+      Use the local visible vehicle environment from the active camera scope
+      policy (currently front triplet). Count parked vehicles, parking-lot
+      vehicles, queued vehicles, and surrounding traffic when they are actually
+      visible. Do not hallucinate medium/high density when no vehicles are
+      visible and structured priors do not indicate vehicles. Vehicle density is
+      usually contextual; make it primary only when density directly constrains
+      ego progress.
+    intervention_support: editable
+
+  - name: two_wheeler_presence
+    role: contextual_factor
+    data_type: boolean
+    allowed_values:
+      - true
+      - false
+    description: Whether bicycles, motorcycles, scooters, or similar two-wheeled road users are visible.
+    current_source:
+      prefill: structured_category_aggregation_plus_visual_review
+      final_gold: human_validated
+    annotation_rule: >
+      Mark true only when a two-wheeled actor or vehicle is visible, such as a
+      bicycle, motorcycle, scooter, or rider. Do not mark pedestrians here;
+      pedestrian visibility is represented by `pedestrian_presence` and
+      pedestrian ego-path relevance is represented by `pedestrian_crossing_status`.
+      This variable is contextual unless the two-wheeler directly constrains
+      ego motion.
+    intervention_support: derived_only
+
+  - name: scene_location
+    role: context_only
+    data_type: string
+    allowed_values:
+      - free_text_dataset_location
+    description: Map or log location string used as context but not as a directly manipulated causal variable.
+    current_source:
+      prefill: dataset_log
+      final_gold: dataset_log
+    annotation_rule: Keep the dataset-provided location string unchanged.
+    intervention_support: not_editable
+
+  - name: drivable_space_risk
+    role: derived_context
+    data_type: categorical
+    allowed_values:
+      - low
+      - medium
+      - high
+    description: Derived risk summary from other variables, useful for prompting and verifier diagnostics.
+    current_source:
+      prefill: graph_builder_derived
+      final_gold: derived_from_other_gold_variables
+    annotation_rule: >
+      Do not annotate this independently. It is recomputed from the gold core variables.
+    intervention_support: derived_only
+
+primary_factor_policy:
+  definition: >
+    Primary factors are the action-critical variables that directly justify the
+    factual ego action under the current scene state.
+  constraints:
+    - At least one primary factor must be assigned unless the scene is explicitly labeled as `no_active_hazard`.
+    - Context-only variables such as `scene_location` cannot be primary factors.
+    - Derived variables such as `drivable_space_risk` cannot be primary factors.
+    - >
+      `two_wheeler_presence` should not be primary by itself; use a more
+      specific action-critical variable or event label when the two-wheeler
+      actually constrains ego motion.
+    - >
+      `vehicle_density` can be primary only when ego-relevant dynamic traffic
+      flow creates immediate negotiation pressure or constrains the next legal
+      maneuver.
+    - Multiple primary factors are allowed when the action is jointly justified.
+  allowed_primary_variables:
+    - pedestrian_presence
+    - pedestrian_crossing_status
+    - traffic_light_state
+    - traffic_sign_state
+    - front_obstacle_presence
+    - adjacent_lane_blocked
+    - vehicle_density
+
+contextual_factor_policy:
+  definition: >
+    Contextual factors influence scene interpretation or confidence but are not
+    necessarily sufficient to justify the action by themselves.
+  notes:
+    - Use contextual events to record common nuScenes long-tail context without
+      expanding the required core gold-variable set.
+    - Contextual events may support explanation detail, verifier diagnostics, or
+      later schema upgrades, but they are excluded from the core exp01 variable
+      accuracy unless promoted in a future schema version.
+
+contextual_event_registry:
+  description: >
+    Candidate non-core contextual variables. These are optional annotation or
+    graph-builder events, not required `gold_variables` in schema v1.1.
+  events:
+    - name: cross_traffic_presence
+      data_type: boolean
+      role: contextual_event
+      description: Legal lateral traffic flow crossing the intersection or road scene.
+      annotation_rule: >
+        Mark true when vehicles are visible moving laterally relative to the ego
+        route, such as east-west traffic while ego is stopped at a red light.
+        Do not count this as `vehicle_density` unless it constrains the ego
+        vehicle's next legal maneuver.
+    - name: cross_traffic_conflict
+      data_type: boolean
+      role: candidate_action_factor
+      description: Whether cross traffic conflicts with the ego vehicle's legal planned path.
+      annotation_rule: >
+        Mark true only when cross traffic occupies, blocks, or conflicts with
+        the ego vehicle's legal path. For ego red-light stops with legal lateral
+        traffic flow, use `cross_traffic_presence=true` and
+        `cross_traffic_conflict=false`.
+    - name: parked_vehicle_presence
+      data_type: boolean
+      role: contextual_event
+      description: Parked roadside or parking-lot vehicles visible in the front triplet.
+      annotation_rule: >
+        Parked vehicles are contextual and should not increase
+        `vehicle_density` unless they merge into, occupy, or block the ego
+        driving corridor.
+    - name: parked_vehicle_emergence_risk
+      data_type: categorical
+      allowed_values:
+        - none
+        - low
+        - medium
+        - high
+      role: contextual_event
+      description: Risk that parked vehicles may emerge, open doors, or occlude actors.
+      annotation_rule: >
+        Use for occlusion or emergence risk from parked vehicles. This is not a
+        direct stop/yield cause unless it creates a specific path conflict.
+    - name: occlusion_risk
+      data_type: categorical
+      allowed_values:
+        - none
+        - low
+        - medium
+        - high
+      role: contextual_event
+      description: Visibility limitation from vehicles, road geometry, lighting, or objects.
+      annotation_rule: >
+        Use to record reduced confidence or hidden-actor risk without turning
+        the occluding object into a primary causal factor by default.
+    - name: active_intersection_cross_flow
+      data_type: boolean
+      role: contextual_event
+      description: Cross-traffic phase is visibly active while ego is stopped or waiting.
+      annotation_rule: >
+        Useful for traffic-light scenes. This should contextualize the red-light
+        stop but should not replace `traffic_light_state` as the primary factor.
+
+vehicle_density_policy:
+  active_version: v1_front_triplet
+  versions:
+    - id: v1_front_triplet
+      camera_scope:
+        - CAM_FRONT
+        - CAM_FRONT_LEFT
+        - CAM_FRONT_RIGHT
+      action_critical_camera: CAM_FRONT
+      side_camera_policy: side_context_only_unless_intruding_into_ego_corridor
+      include_only_interaction_relevant_vehicles: true
+      exclude_far_background_traffic: true
+      include_visible_parked_vehicles: true
+      include_visible_parking_lot_vehicles: true
+      exclude_adjacent_lane_background_vehicles: true
+      exclude_legal_cross_traffic_when_ego_stopped_by_red_light: true
+      count_only_ego_relevant_dynamic_flow: true
+      distance_hint_m: 30
+      bins:
+        low: 0-3
+        medium: 4-7
+        high: ">=8"
+      notes:
+        - distance_hint_m is a soft hint for local relevance, not a hard safety threshold.
+        - CAM_FRONT ego-corridor relevance and lane context take priority over raw count.
+        - Parked roadside or parking-lot vehicles may contribute to density when visible, but they are contextual unless they merge into, occupy, or block the ego driving corridor.
+        - Legal cross traffic during an ego red-light phase should be recorded as cross_traffic_presence or active_intersection_cross_flow, not as ego-corridor vehicle_density.
+        - If no vehicles are visible and structured priors do not indicate vehicles, vehicle_density must be low.
+        - CAM_FRONT_LEFT/RIGHT objects cannot by themselves justify stop/yield or high vehicle_density unless they clearly affect the CAM_FRONT ego corridor.
+    - id: v2_add_rear_placeholder
+      camera_scope:
+        - CAM_FRONT
+        - CAM_FRONT_LEFT
+        - CAM_FRONT_RIGHT
+        - CAM_BACK
+        - CAM_BACK_LEFT
+        - CAM_BACK_RIGHT
+      status: reserved_for_future_expansion
+
+intervention_effect_labels:
+  action:
+    allowed_values:
+      - must_change
+      - may_change
+      - no_change
+  rationale:
+    allowed_values:
+      - must_change
+      - may_change
+      - no_change
+
+legality_rules:
+  - id: legality_pedestrian_removal
+    description: Removing a pedestrian is allowed only as a symbolic benchmark intervention.
+  - id: legality_signal_flip
+    description: Traffic-light interventions must remain within signal-control scenarios.
+  - id: legality_lane_block
+    description: Adjacent-lane blocking interventions must preserve road topology.
+  - id: legality_coupled_updates
+    description: If one edit logically requires another field update, that dependency must be recorded explicitly.
+  - id: legality_ambiguous_exclusion
+    description: Physically inconsistent or highly ambiguous interventions are excluded from the benchmark core split.
+
+data_source_policy:
+  structured_only_variables:
+    - pedestrian_presence
+    - front_obstacle_presence
+    - vehicle_density
+    - two_wheeler_presence
+    - scene_location
+  human_review_required_variables:
+    - pedestrian_presence
+    - pedestrian_crossing_status
+    - traffic_light_state
+    - traffic_sign_state
+    - front_obstacle_presence
+    - adjacent_lane_blocked
+    - vehicle_density
+  visual_model_optional_variables:
+    - traffic_light_state
+    - traffic_sign_state
+    - pedestrian_crossing_status
+    - adjacent_lane_blocked
+  note: >
+    The current pilot does not require a VLM. Optional visual modules may be
+    introduced later only for variables that cannot be recovered reliably from
+    structured data plus human review.

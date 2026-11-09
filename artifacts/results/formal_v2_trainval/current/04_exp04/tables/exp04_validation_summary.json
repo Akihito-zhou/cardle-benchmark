@@ -1,0 +1,27 @@
+{
+  "exp01_sample_rows": 15328,
+  "exp02_sample_rows": 118066,
+  "exp03_sample_rows": 15651,
+  "unified_rows": 149045,
+  "ranking_reversal_candidates": 89604,
+  "robustness_summary_rows": 5127,
+  "literature_metric_rows": 8168,
+  "failure_taxonomy_rows": 767,
+  "human_packet_rows": 100,
+  "human_review_sheet_rows": 100,
+  "unified_rows_by_experiment": {
+    "Exp01": 15328,
+    "Exp02": 118066,
+    "Exp03": 15651
+  },
+  "outputs": {
+    "unified_index": "artifacts/results/formal_v2_trainval/current/04_exp04/tables/exp04_unified_evaluation_index.csv",
+    "ranking_reversal_candidates": "artifacts/results/formal_v2_trainval/current/04_exp04/tables/exp04_ranking_reversal_candidates.csv",
+    "robustness_summary": "artifacts/results/formal_v2_trainval/current/04_exp04/tables/exp04_robustness_summary.csv",
+    "literature_metric_manifest": "artifacts/results/formal_v2_trainval/current/04_exp04/tables/exp04_literature_metric_manifest.csv",
+    "literature_grounded_metrics": "artifacts/results/formal_v2_trainval/current/04_exp04/tables/exp04_literature_grounded_metrics.csv",
+    "failure_taxonomy": "artifacts/results/formal_v2_trainval/current/04_exp04/tables/exp04_failure_taxonomy.csv",
+    "human_alignment_packet": "artifacts/results/formal_v2_trainval/current/04_exp04/tables/exp04_human_alignment_packet.csv",
+    "human_alignment_review_sheet": "artifacts/results/formal_v2_trainval/current/04_exp04/tables/exp04_human_alignment_review_sheet.csv"
+  }
+}

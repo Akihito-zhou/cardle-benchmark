@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_hard_graph_dependency_20260524/B6_contradictory_compact_role_graph/predictions_qwen3vl_8b.jsonl",
+      "record_count": 200,
+      "parse_error_before": 6,
+      "parse_error_after": 0,
+      "format_repaired_count": 6,
+      "unrepaired_count": 0,
+      "written": true
+    }
+  ],
+  "file_count": 1,
+  "record_count": 200,
+  "parse_error_before": 6,
+  "parse_error_after": 0,
+  "format_repaired_count": 6,
+  "unrepaired_count": 0
+}

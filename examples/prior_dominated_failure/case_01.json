@@ -1,0 +1,107 @@
+{
+  "schema": "cardle_case_v1",
+  "record_id": "antiprior::gold_bidirectional::remove_constraint::go::adjacent_lane_blocked::scene-0011:f63865b7bef54908b12800e1de56cdf4::bd_remove_adjacent_lane_blocked",
+  "sample_id": "scene-0011:f63865b7bef54908b12800e1de56cdf4",
+  "scene_name": "scene-0011",
+  "condition_id": "A_B3_antiprior_role_graph",
+  "is_masked": false,
+  "front_images": {
+    "resolve_by_sample_token": "f63865b7bef54908b12800e1de56cdf4",
+    "cameras": [
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT",
+      "CAM_FRONT_RIGHT"
+    ],
+    "note": "Frames are NOT shipped; resolve against a local nuScenes installation by sample token."
+  },
+  "factual_action": "yield",
+  "semantic_factual_action": "yield",
+  "masked_state": {
+    "adjacent_lane_blocked": true,
+    "ego_action": "yield",
+    "front_obstacle_presence": false,
+    "pedestrian_crossing_status": "crossing",
+    "pedestrian_presence": true,
+    "scene_location": "singapore-onenorth",
+    "traffic_light_state": "none",
+    "traffic_sign_state": "none",
+    "two_wheeler_presence": false,
+    "vehicle_density": "medium"
+  },
+  "semantic_state": {
+    "adjacent_lane_blocked": true,
+    "ego_action": "yield",
+    "front_obstacle_presence": false,
+    "pedestrian_crossing_status": "crossing",
+    "pedestrian_presence": true,
+    "scene_location": "singapore-onenorth",
+    "traffic_light_state": "none",
+    "traffic_sign_state": "none",
+    "two_wheeler_presence": false,
+    "vehicle_density": "medium"
+  },
+  "roles": {
+    "primary_factors": [
+      "adjacent_lane_blocked"
+    ],
+    "contextual_factors": [
+      "scene_location",
+      "pedestrian_presence",
+      "vehicle_density"
+    ]
+  },
+  "intervention": {
+    "variable": "adjacent_lane_blocked",
+    "semantic_variable": "adjacent_lane_blocked",
+    "source_value": true,
+    "target_value": false,
+    "coupled_updates": {
+      "ego_action": "go"
+    },
+    "id": "bd_remove_adjacent_lane_blocked"
+  },
+  "expected": {
+    "cf_action": "stop",
+    "semantic_cf_action": "stop",
+    "effect": "must_change",
+    "changed_factors": [
+      "adjacent_lane_blocked",
+      "ego_action"
+    ],
+    "preserved_factors": [
+      "front_obstacle_presence",
+      "pedestrian_crossing_status",
+      "pedestrian_presence",
+      "scene_location",
+      "traffic_light_state",
+      "traffic_sign_state",
+      "two_wheeler_presence",
+      "vehicle_density"
+    ],
+    "graph_gate": "can_change"
+  },
+  "model_outputs": {
+    "qwen3vl_8b": {
+      "pred_cf_action": "go",
+      "semantic_pred_cf_action": "go",
+      "pred_effect": "must_change",
+      "changed_factors": [
+        "adjacent_lane_blocked",
+        "ego_action"
+      ],
+      "used_graph_gate": "can_change",
+      "rationale": "Intervention sets adjacent_lane_blocked to false, which removes the yield condition. No other action-relevant conditions are active, so ego_action becomes go per rules.",
+      "parse_error": false
+    }
+  },
+  "audit": {
+    "qwen3vl_8b": {
+      "available": true,
+      "parse_error": false,
+      "action_correct": false,
+      "effect_correct": true,
+      "factors_correct": true,
+      "overall_correct": false
+    }
+  }
+}

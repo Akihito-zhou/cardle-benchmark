@@ -1,0 +1,180 @@
+{
+  "experiment_id": "exp03_formal_v2_trainval_gold500_revised_formal30_v3_20260605",
+  "description": "Revised Exp03 formal30 v3 preflight run over the same balanced gold500 setting. This version separates human-facing driver advice from the engineer-facing audit trace, and adds leakage/factual-counterfactual diagnostics before any revised full gold500 expansion.\n",
+  "config_path": "configs/experiments/exp03_formal_v2_trainval_gold500_revised_formal30_v3_20260605.yaml",
+  "output_dir": "artifacts/runs/../results/formal_v2_trainval/current/03_exp03/runs/exp03_formal_v2_trainval_gold500_revised_formal30_v3_20260605",
+  "selected_manifest": "artifacts/runs/../results/formal_v2_trainval/current/03_exp03/runs/exp03_formal_v2_trainval_gold500_revised_formal30_v3_20260605/selected_records.jsonl",
+  "base_record_summary": {
+    "record_count": 30,
+    "sample_count": 25,
+    "action_distribution": {
+      "go": 10,
+      "stop": 10,
+      "yield": 10
+    },
+    "expected_effect_distribution": {
+      "must_change": 20,
+      "must_keep": 10
+    },
+    "intervention_variable_distribution": {
+      "adjacent_lane_blocked": 1,
+      "front_obstacle_presence": 8,
+      "pedestrian_crossing_status": 4,
+      "pedestrian_presence": 3,
+      "traffic_light_state": 3,
+      "traffic_sign_state": 1,
+      "vehicle_density": 10
+    },
+    "scene_type_distribution": {
+      "adjacent_lane_interaction": 1,
+      "frontal_obstacle_interaction": 6,
+      "mixed_interaction": 2,
+      "normal_driving": 7,
+      "pedestrian_interaction": 6,
+      "traffic_light_interaction": 7,
+      "traffic_sign_interaction": 1
+    }
+  },
+  "condition_summaries": [
+    {
+      "record_count": 30,
+      "sample_count": 25,
+      "action_distribution": {
+        "go": 10,
+        "stop": 10,
+        "yield": 10
+      },
+      "expected_effect_distribution": {
+        "must_change": 20,
+        "must_keep": 10
+      },
+      "intervention_variable_distribution": {
+        "adjacent_lane_blocked": 1,
+        "front_obstacle_presence": 8,
+        "pedestrian_crossing_status": 4,
+        "pedestrian_presence": 3,
+        "traffic_light_state": 3,
+        "traffic_sign_state": 1,
+        "vehicle_density": 10
+      },
+      "scene_type_distribution": {
+        "adjacent_lane_interaction": 1,
+        "frontal_obstacle_interaction": 6,
+        "mixed_interaction": 2,
+        "normal_driving": 7,
+        "pedestrian_interaction": 6,
+        "traffic_light_interaction": 7,
+        "traffic_sign_interaction": 1
+      },
+      "condition_id": "C0_direct_scene_advice",
+      "condition_family": "direct_scene_advice_prompt",
+      "condition_description": "Direct advice from scene/state facts, no explicit graph.",
+      "records_path": "artifacts/runs/../results/formal_v2_trainval/current/03_exp03/runs/exp03_formal_v2_trainval_gold500_revised_formal30_v3_20260605/C0_direct_scene_advice/records.jsonl"
+    },
+    {
+      "record_count": 30,
+      "sample_count": 25,
+      "action_distribution": {
+        "go": 10,
+        "stop": 10,
+        "yield": 10
+      },
+      "expected_effect_distribution": {
+        "must_change": 20,
+        "must_keep": 10
+      },
+      "intervention_variable_distribution": {
+        "adjacent_lane_blocked": 1,
+        "front_obstacle_presence": 8,
+        "pedestrian_crossing_status": 4,
+        "pedestrian_presence": 3,
+        "traffic_light_state": 3,
+        "traffic_sign_state": 1,
+        "vehicle_density": 10
+      },
+      "scene_type_distribution": {
+        "adjacent_lane_interaction": 1,
+        "frontal_obstacle_interaction": 6,
+        "mixed_interaction": 2,
+        "normal_driving": 7,
+        "pedestrian_interaction": 6,
+        "traffic_light_interaction": 7,
+        "traffic_sign_interaction": 1
+      },
+      "condition_id": "C1_structured_state_advice",
+      "condition_family": "structured_state_advice_prompt",
+      "condition_description": "Structured-state advice with factor annotations but no graph topology.",
+      "records_path": "artifacts/runs/../results/formal_v2_trainval/current/03_exp03/runs/exp03_formal_v2_trainval_gold500_revised_formal30_v3_20260605/C1_structured_state_advice/records.jsonl"
+    },
+    {
+      "record_count": 30,
+      "sample_count": 25,
+      "action_distribution": {
+        "go": 10,
+        "stop": 10,
+        "yield": 10
+      },
+      "expected_effect_distribution": {
+        "must_change": 20,
+        "must_keep": 10
+      },
+      "intervention_variable_distribution": {
+        "adjacent_lane_blocked": 1,
+        "front_obstacle_presence": 8,
+        "pedestrian_crossing_status": 4,
+        "pedestrian_presence": 3,
+        "traffic_light_state": 3,
+        "traffic_sign_state": 1,
+        "vehicle_density": 10
+      },
+      "scene_type_distribution": {
+        "adjacent_lane_interaction": 1,
+        "frontal_obstacle_interaction": 6,
+        "mixed_interaction": 2,
+        "normal_driving": 7,
+        "pedestrian_interaction": 6,
+        "traffic_light_interaction": 7,
+        "traffic_sign_interaction": 1
+      },
+      "condition_id": "C2_graph_conditioned_advice",
+      "condition_family": "graph_conditioned_advice_prompt",
+      "condition_description": "Advice conditioned on validated causal graph facts.",
+      "records_path": "artifacts/runs/../results/formal_v2_trainval/current/03_exp03/runs/exp03_formal_v2_trainval_gold500_revised_formal30_v3_20260605/C2_graph_conditioned_advice/records.jsonl"
+    },
+    {
+      "record_count": 30,
+      "sample_count": 25,
+      "action_distribution": {
+        "go": 10,
+        "stop": 10,
+        "yield": 10
+      },
+      "expected_effect_distribution": {
+        "must_change": 20,
+        "must_keep": 10
+      },
+      "intervention_variable_distribution": {
+        "adjacent_lane_blocked": 1,
+        "front_obstacle_presence": 8,
+        "pedestrian_crossing_status": 4,
+        "pedestrian_presence": 3,
+        "traffic_light_state": 3,
+        "traffic_sign_state": 1,
+        "vehicle_density": 10
+      },
+      "scene_type_distribution": {
+        "adjacent_lane_interaction": 1,
+        "frontal_obstacle_interaction": 6,
+        "mixed_interaction": 2,
+        "normal_driving": 7,
+        "pedestrian_interaction": 6,
+        "traffic_light_interaction": 7,
+        "traffic_sign_interaction": 1
+      },
+      "condition_id": "C3_graph_trace_advice",
+      "condition_family": "graph_trace_conditioned_advice_prompt",
+      "condition_description": "Advice conditioned on validated graph facts plus rule-derived counterfactual trace.",
+      "records_path": "artifacts/runs/../results/formal_v2_trainval/current/03_exp03/runs/exp03_formal_v2_trainval_gold500_revised_formal30_v3_20260605/C3_graph_trace_advice/records.jsonl"
+    }
+  ]
+}

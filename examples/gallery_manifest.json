@@ -1,0 +1,69 @@
+{
+  "schema": "cardle_examples_v1",
+  "categories": {
+    "correct_graph_use": {
+      "model": "qwen3vl_8b",
+      "blurb": "Masked M-B3: the model changes its action because the role graph's gate says it may.",
+      "cases": [
+        {
+          "file": "case_01",
+          "record_id": "gold_bidirectional::remove_constraint::go::adjacent_lane_blocked::scene-0011:f63865b7bef54908b12800e1de56cdf4::bd_remove_adjacent_lane_blocked",
+          "model": "qwen3vl_8b"
+        },
+        {
+          "file": "case_02",
+          "record_id": "gold_bidirectional::remove_constraint::go::adjacent_lane_blocked::scene-0165:800e57a347b144cdaa5367ae87953e06::bd_remove_adjacent_lane_blocked",
+          "model": "qwen3vl_8b"
+        }
+      ]
+    },
+    "graph_ignored": {
+      "model": "qwen3vl_2b",
+      "blurb": "Masked M-B3: the gate licenses a change but the model keeps the factual action.",
+      "cases": [
+        {
+          "file": "case_01",
+          "record_id": "gold_bidirectional::remove_constraint::go::adjacent_lane_blocked::scene-0172:28d289c9e4d9491bae2a5e9cd6a53e40::bd_remove_adjacent_lane_blocked",
+          "model": "qwen3vl_2b"
+        },
+        {
+          "file": "case_02",
+          "record_id": "gold_bidirectional::remove_constraint::go::adjacent_lane_blocked::scene-0230:27b3c2c4f12347e3bfdfe2fc4887f555::bd_remove_adjacent_lane_blocked",
+          "model": "qwen3vl_2b"
+        }
+      ]
+    },
+    "prior_dominated_failure": {
+      "model": "qwen3vl_8b",
+      "blurb": "Anti-prior: the supplied rule disagrees with commonsense and the model follows its prior.",
+      "cases": [
+        {
+          "file": "case_01",
+          "record_id": "antiprior::gold_bidirectional::remove_constraint::go::adjacent_lane_blocked::scene-0011:f63865b7bef54908b12800e1de56cdf4::bd_remove_adjacent_lane_blocked",
+          "model": "qwen3vl_8b"
+        },
+        {
+          "file": "case_02",
+          "record_id": "antiprior::gold_bidirectional::remove_constraint::go::adjacent_lane_blocked::scene-0165:800e57a347b144cdaa5367ae87953e06::bd_remove_adjacent_lane_blocked",
+          "model": "qwen3vl_8b"
+        }
+      ]
+    },
+    "corrupted_graph_following": {
+      "model": "qwen3vl_8b",
+      "blurb": "Masked M-B6: the model faithfully follows a corrupted graph and gets the wrong answer.",
+      "cases": [
+        {
+          "file": "case_01",
+          "record_id": "gold_bidirectional::remove_constraint::go::adjacent_lane_blocked::scene-0011:f63865b7bef54908b12800e1de56cdf4::bd_remove_adjacent_lane_blocked",
+          "model": "qwen3vl_8b"
+        },
+        {
+          "file": "case_02",
+          "record_id": "gold_bidirectional::remove_constraint::go::adjacent_lane_blocked::scene-0165:800e57a347b144cdaa5367ae87953e06::bd_remove_adjacent_lane_blocked",
+          "model": "qwen3vl_8b"
+        }
+      ]
+    }
+  }
+}

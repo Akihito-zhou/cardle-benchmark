@@ -1,0 +1,7 @@
+{
+  "comparison": "human_human_overlap100_halfB",
+  "stream_a": "artifacts/annotation_review/formal_v2_trainval/gold_overlap100_reannotation",
+  "stream_b": "resources/annotations/formal_gold_v2_trainval/final",
+  "common_samples": 50,
+  "note": "With the default streams this is GPT-draft vs human-reviewed-gold agreement (annotation-assistance calibration), not human-human inter-annotator agreement."
+}

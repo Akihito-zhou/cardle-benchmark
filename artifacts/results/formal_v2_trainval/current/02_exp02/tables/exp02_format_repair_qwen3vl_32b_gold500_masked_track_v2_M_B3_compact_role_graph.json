@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_masked_track_v2_20260610/M_B3_compact_role_graph/predictions_qwen3vl_32b.jsonl",
+      "record_count": 312,
+      "parse_error_before": 6,
+      "parse_error_after": 0,
+      "format_repaired_count": 6,
+      "unrepaired_count": 0,
+      "written": true
+    }
+  ],
+  "file_count": 1,
+  "record_count": 312,
+  "parse_error_before": 6,
+  "parse_error_after": 0,
+  "format_repaired_count": 6,
+  "unrepaired_count": 0
+}

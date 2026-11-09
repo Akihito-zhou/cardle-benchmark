@@ -1,0 +1,104 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local notebooks/runtime noise
+.ipynb_checkpoints/
+
+# Large local datasets and generated outputs
+data/raw/
+# Third-party KG-QA raw data (MetaQA); redistribution license unconfirmed — keep local
+data/kgqa/
+# Third-party ProofWriter raw data (Allen AI, CC BY 4.0); fetched locally, not vendored
+data/proofwriter/
+artifacts/tmp/
+/tmp/
+artifacts/**/_archive/
+artifacts/perception/vlm_prefill/formal_v2_trainval/openai_batch_*.input.jsonl
+artifacts/perception/vlm_prefill/formal_v2_trainval/openai_batch_*.manifest.jsonl
+artifacts/perception/vlm_prefill/formal_v2_trainval/openai_batch_*.submit.json
+artifacts/perception/vlm_prefill/formal_v2_trainval/openai_silver_resample_*.input.jsonl
+artifacts/perception/vlm_prefill/formal_v2_trainval/openai_silver_resample_*.manifest.jsonl
+artifacts/perception/vlm_prefill/formal_v2_trainval/openai_silver_resample_*.submit.json
+artifacts/perception/vlm_prefill/formal_v2_trainval/openai_silver_goldlike_*.input.jsonl
+artifacts/perception/vlm_prefill/formal_v2_trainval/openai_silver_goldlike_*.manifest.jsonl
+artifacts/perception/vlm_prefill/formal_v2_trainval/openai_silver_goldlike_*.submit.json
+artifacts/archive/2026-05-11_openai_batch_todo1068/
+artifacts/archive/2026-05-11_exp_runs_before_intervention_semantics_fix/
+artifacts/archive/2026-05-11_prefill_prompt_calibration/
+artifacts/archive/2026-05-11_scaffold_only_not_model_results/
+artifacts/datasets/formal_v2_trainval_1500_20260511/candidate_json_1500/
+artifacts/datasets/formal_v2_trainval_1500_20260511/sources/
+artifacts/datasets/formal_v2_trainval_1500_20260511/silver/gpt_silver_1000.predictions.jsonl
+artifacts/annotation_review/formal_v2_trainval/gold_topup68_gpt54mini_20260511/gpt_silver1000_after_topup68.predictions.jsonl
+artifacts/perception/vlm_prefill/formal_v2_trainval/openai_gpt54mini_goldcal_todo1068.predictions.jsonl
+resources/annotations/formal_v2_trainval/auto_reviewed_candidates_sanity50_gpt54mini_calibrated/
+resources/annotations/formal_v2_trainval/auto_reviewed_candidates_sync100_quality/
+
+# Model/cache directories
+.cache/
+/models/
+/checkpoints/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+
+# PJM job spool files and stdout logs dropped in the repo root
+.d[0-9]*
+.d[0-9]*_nodeinfo
+*.sh.[0-9]*.out
+# job stdout/stderr dumps and latex aux .out are logs, never data
+**/runs/**/*.out
+**/_latex_build/*.out
+
+# LaTeX intermediates for advisor reports
+artifacts/reports/*.aux
+artifacts/reports/*.log
+artifacts/reports/*.out
+artifacts/reports/*.toc
+
+# LaTeX intermediates and generated submission bundles
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/build/
+paper/submission/
+paper/templates/
+
+# Annotation UI bundles contain nuScenes images (license: no redistribution)
+artifacts/annotation_review/formal_v2_trainval/gold_overlap100_iaa_ui_portable/
+artifacts/annotation_review/formal_v2_trainval/gold_overlap100_iaa_ui_portable.zip
+
+# Exp04 advice-review UI bundles also embed nuScenes camera frames (no redistribution)
+artifacts/results/formal_v2_trainval/current/04_exp04/ui/**/images/
+# Defensive catch-all: never commit raw nuScenes camera frames anywhere
+*_CAM_FRONT.jpg
+*_CAM_FRONT_LEFT.jpg
+*_CAM_FRONT_RIGHT.jpg
+*_CAM_BACK.jpg
+*_CAM_BACK_LEFT.jpg
+*_CAM_BACK_RIGHT.jpg
+
+# Local-only real nuScenes frames for the teacher-facing case figure (NEVER commit)
+paper/figures/_local_frames/
+paper/figures/_local_preview/
+
+# Teacher-facing report PDFs embed real nuScenes camera frames -- never commit
+artifacts/reports/*EXPERIMENT_REPORT*.pdf
+data/clutrr/
+# component-control job stdout
+artifacts/results/formal_v2_trainval/current/05_component_controls/logs/
+# public release build output
+release/build/

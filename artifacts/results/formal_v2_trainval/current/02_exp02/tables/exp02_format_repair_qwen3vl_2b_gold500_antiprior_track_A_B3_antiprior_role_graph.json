@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_antiprior_track_20260610/A_B3_antiprior_role_graph/predictions_qwen3vl_2b.jsonl",
+      "record_count": 180,
+      "parse_error_before": 1,
+      "parse_error_after": 0,
+      "format_repaired_count": 1,
+      "unrepaired_count": 0,
+      "written": true
+    }
+  ],
+  "file_count": 1,
+  "record_count": 180,
+  "parse_error_before": 1,
+  "parse_error_after": 0,
+  "format_repaired_count": 1,
+  "unrepaired_count": 0
+}

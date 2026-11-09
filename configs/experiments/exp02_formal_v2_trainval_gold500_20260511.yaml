@@ -1,0 +1,84 @@
+experiment:
+  id: exp02_formal_v2_trainval_gold500_20260511
+  description: >
+    Paper-facing Exp02 config over the 500-row human-reviewed gold core. The
+    1000 GPT silver rows are excluded from primary metrics.
+  output_subdir: current/exp02_formal_v2_trainval_gold500_20260511
+  records_filename: records.jsonl
+  summary_filename: summary.json
+  resolved_config_filename: resolved_config.yaml
+  experiment_summary_filename: summary.json
+
+gold_labels:
+  id: formal_gold_v2_trainval_gold500_20260511
+  annotations_dir: resources/annotations/formal_gold_v2_trainval/final
+  manifest: resources/annotations/formal_gold_v2_trainval/manifest.json
+
+exp01_records:
+  id: formal_gold_v2_trainval_gold500_layered_annotation_graphs
+  path: artifacts/graphs/formal_gold_v2_trainval_gold500_20260511/records.jsonl
+
+naming:
+  artifact_root: artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511
+  intervention_set_pattern: intervention_sets/{set_id}.records.jsonl
+  condition_pattern: "{condition_id}/records.jsonl"
+  track_ids:
+    - TA_gold_graph_reasoning
+
+intervention_sets:
+  - id: gold_graph_all
+    description: Human-reviewed gold variable state with frozen gold interventions.
+    graph_source: gold
+    sample_policy: all_gold
+    exclude_noop_interventions: true
+    exclude_unknown_effects: true
+    exclude_partial_primary_interventions: true
+
+conditions:
+  - id: B0_rule_oracle_gold_graph
+    description: Rule oracle over frozen human-gold state.
+    family: rule_oracle
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: B1_rule_engine_gold_graph
+    description: Rule engine over frozen human-gold state.
+    family: rule_engine
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: B2_direct_state
+    description: Matched direct-state prompt without explicit graph roles or action gate.
+    family: direct_matched_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: B3_compact_role_graph
+    description: Compact role-graph prompt over gold graph state.
+    family: compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: B3_lite_role_graph
+    description: Lightweight role-gate graph prompt over gold graph state.
+    family: lite_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: B4_natural_graph
+    description: Natural-language graph prompt over gold graph state.
+    family: natural_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: B5_shuffled_compact_role_graph
+    description: Shuffled compact-role negative control.
+    family: shuffled_compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: B6_contradictory_compact_role_graph
+    description: Contradictory compact-role negative control.
+    family: contradictory_compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_all

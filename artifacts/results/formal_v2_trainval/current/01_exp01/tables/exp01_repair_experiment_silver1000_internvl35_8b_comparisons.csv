@@ -1,0 +1,3 @@
+comparison,n_common,targeted_recovery,other_recovery,delta,bootstrap_ci_low,bootstrap_ci_high,mcnemar_only_first,mcnemar_only_second,mcnemar_exact_p
+targeted_vs_random,99,0.1515,0.0202,0.1313,0.0606,0.2121,15,2,0.0023
+targeted_vs_full,99,0.1515,0.2727,-0.1212,-0.2323,-0.0101,11,23,0.0576

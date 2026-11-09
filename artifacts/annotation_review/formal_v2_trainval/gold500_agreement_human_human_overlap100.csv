@@ -1,0 +1,14 @@
+comparison,variable,n,percent_agreement,cohen_kappa,krippendorff_alpha,category_count
+human_human_overlap100,gold_action,100,0.8400,0.7301,0.7308,3
+human_human_overlap100,scene_type,100,0.8100,0.7195,0.7201,7
+human_human_overlap100,pedestrian_presence,100,0.9300,0.8498,0.8497,2
+human_human_overlap100,pedestrian_crossing_status,100,0.8200,0.5973,0.5985,3
+human_human_overlap100,traffic_light_state,100,0.9400,0.8773,0.8777,5
+human_human_overlap100,traffic_sign_state,100,0.7300,0.5378,0.5237,5
+human_human_overlap100,front_obstacle_presence,100,0.8900,0.5370,0.5314,2
+human_human_overlap100,adjacent_lane_blocked,100,0.8600,0.1495,0.1496,2
+human_human_overlap100,vehicle_density,100,0.6500,0.4646,0.4639,3
+human_human_overlap100,two_wheeler_presence,100,0.9400,0.7350,0.7361,2
+human_human_overlap100,primary_factors,100,0.7400,0.6166,0.6165,13
+human_human_overlap100,contextual_factors,100,0.0000,0.0000,-0.1708,31
+human_human_overlap100,macro_average,100,,0.5679,0.5523,

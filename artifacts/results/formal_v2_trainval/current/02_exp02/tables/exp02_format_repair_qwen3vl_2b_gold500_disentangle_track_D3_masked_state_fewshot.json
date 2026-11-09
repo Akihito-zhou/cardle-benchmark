@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_disentangle_track_20260610/D3_masked_state_fewshot/predictions_qwen3vl_2b.jsonl",
+      "record_count": 312,
+      "parse_error_before": 10,
+      "parse_error_after": 9,
+      "format_repaired_count": 1,
+      "unrepaired_count": 9,
+      "written": true
+    }
+  ],
+  "file_count": 1,
+  "record_count": 312,
+  "parse_error_before": 10,
+  "parse_error_after": 9,
+  "format_repaired_count": 1,
+  "unrepaired_count": 9
+}

@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511/B3_lite_role_graph/predictions_varco2_14b.jsonl",
+      "record_count": 986,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    }
+  ],
+  "file_count": 1,
+  "record_count": 986,
+  "parse_error_before": 0,
+  "parse_error_after": 0,
+  "format_repaired_count": 0,
+  "unrepaired_count": 0
+}

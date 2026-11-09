@@ -1,0 +1,123 @@
+{
+  "core500_samples": 500,
+  "core500_rule_agreement": "346/500",
+  "core312_records": 312,
+  "core312_unique_samples": 208,
+  "synthesized_change_records": 192,
+  "arms": [
+    {
+      "arm": "change: remove constraint -> go (annotation-native)",
+      "eligible_samples": 165,
+      "candidates": 165,
+      "quota": 60,
+      "selected": 60
+    },
+    {
+      "arm": "change: add constraint go -> stop (synthesized)",
+      "eligible_samples": 258,
+      "candidates": 1012,
+      "quota": 60,
+      "selected": 60
+    },
+    {
+      "arm": "change: add constraint go -> yield (synthesized)",
+      "eligible_samples": 249,
+      "candidates": 249,
+      "quota": 60,
+      "selected": 60
+    },
+    {
+      "arm": "keep: go sample, no action change (annotation-native)",
+      "eligible_samples": "",
+      "candidates": 115,
+      "quota": 60,
+      "selected": 60
+    },
+    {
+      "arm": "keep: stop sample, no action change (synthesized)",
+      "eligible_samples": "",
+      "candidates": 369,
+      "quota": 60,
+      "selected": 60
+    },
+    {
+      "arm": "keep: yield sample, no action change (synthesized)",
+      "eligible_samples": "",
+      "candidates": 27,
+      "quota": 60,
+      "selected": 12
+    }
+  ],
+  "used_samples": {
+    "samples": 208,
+    "scenes": 103,
+    "action_share": {
+      "go": 0.582,
+      "stop": 0.288,
+      "yield": 0.13
+    },
+    "mean_primary_factors": 0.476,
+    "vehicle_density_share": {
+      "high": 0.24,
+      "low": 0.476,
+      "medium": 0.284
+    },
+    "traffic_light_share": {
+      "green": 0.087,
+      "none": 0.736,
+      "red": 0.163,
+      "unknown": 0.005,
+      "yellow": 0.01
+    }
+  },
+  "unused_samples": {
+    "samples": 292,
+    "scenes": 119,
+    "action_share": {
+      "go": 0.469,
+      "stop": 0.322,
+      "yield": 0.209
+    },
+    "mean_primary_factors": 0.801,
+    "vehicle_density_share": {
+      "high": 0.428,
+      "low": 0.288,
+      "medium": 0.284
+    },
+    "traffic_light_share": {
+      "green": 0.134,
+      "none": 0.647,
+      "red": 0.212,
+      "yellow": 0.007
+    }
+  },
+  "rebuild_reproduces_core312": true,
+  "reviewed_roles_vs_rule_fired": {
+    "core312": {
+      "reviewed_subset_of_fired": 91,
+      "equal": 215,
+      "other": 6
+    },
+    "scale262": {
+      "equal": 231,
+      "reviewed_subset_of_fired": 31
+    }
+  },
+  "reviewed_vs_rule_action": {
+    "core312": {
+      "records": 312,
+      "reviewed_equals_rule": 297,
+      "mismatches": {
+        "reviewed yield / rule stop / must_change_bidirectional": 14,
+        "reviewed yield / rule go / must_change_bidirectional": 1
+      }
+    },
+    "scale262": {
+      "records": 262,
+      "reviewed_equals_rule": 254,
+      "mismatches": {
+        "reviewed yield / rule stop / must_change_bidirectional": 8
+      }
+    }
+  }
+}

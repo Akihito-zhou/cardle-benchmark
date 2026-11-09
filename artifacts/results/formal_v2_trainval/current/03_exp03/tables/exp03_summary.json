@@ -1,0 +1,44 @@
+{
+  "row_count": 81,
+  "runs": {
+    "exp03_formal_v2_trainval_gold500_20260603": 12,
+    "exp03_formal_v2_trainval_gold500_c5_baselines_20260611": 5,
+    "exp03_formal_v2_trainval_gold500_full_20260603": 4,
+    "exp03_formal_v2_trainval_gold500_revised_formal30_20260605": 4,
+    "exp03_formal_v2_trainval_gold500_revised_formal30_v2_20260605": 4,
+    "exp03_formal_v2_trainval_gold500_revised_formal30_v3_1_20260605": 4,
+    "exp03_formal_v2_trainval_gold500_revised_formal30_v3_20260605": 4,
+    "exp03_formal_v2_trainval_gold500_revised_full_v3_1_20260606": 16,
+    "exp03_formal_v2_trainval_gold500_revised_smoke_20260605": 4,
+    "exp03_formal_v2_trainval_gold500_smoke_20260603": 24
+  },
+  "run_kinds": {
+    "formal30": 33,
+    "full_gold500": 20,
+    "smoke": 28
+  },
+  "conditions": {
+    "C0_direct_scene_advice": 19,
+    "C1_structured_state_advice": 19,
+    "C2_graph_conditioned_advice": 19,
+    "C3_graph_trace_advice": 19,
+    "C0_direct_scene_cot_advice": 1,
+    "C0_direct_scene_fewshot_advice": 1,
+    "C1_structured_state_cot_advice": 1,
+    "C1_structured_state_fewshot_advice": 1,
+    "C5_corrupted_graph_advice": 1
+  },
+  "models": {
+    "internvl35_2b": 24,
+    "internvl35_8b": 41,
+    "qwen3vl_2b": 4,
+    "qwen3vl_8b": 4,
+    "varco2_14b": 4,
+    "oracle": 4
+  },
+  "outputs": {
+    "results": "artifacts/results/formal_v2_trainval/current/03_exp03/tables/exp03_results.csv",
+    "readme": "artifacts/results/formal_v2_trainval/current/03_exp03/tables/README.md"
+  },
+  "raw_run_root": "artifacts/results/formal_v2_trainval/current/03_exp03/runs"
+}

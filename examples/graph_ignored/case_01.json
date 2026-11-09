@@ -1,0 +1,105 @@
+{
+  "schema": "cardle_case_v1",
+  "record_id": "gold_bidirectional::remove_constraint::go::adjacent_lane_blocked::scene-0172:28d289c9e4d9491bae2a5e9cd6a53e40::bd_remove_adjacent_lane_blocked",
+  "sample_id": "scene-0172:28d289c9e4d9491bae2a5e9cd6a53e40",
+  "scene_name": "scene-0172",
+  "condition_id": "M_B3_compact_role_graph",
+  "is_masked": true,
+  "front_images": {
+    "resolve_by_sample_token": "28d289c9e4d9491bae2a5e9cd6a53e40",
+    "cameras": [
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT",
+      "CAM_FRONT_RIGHT"
+    ],
+    "note": "Frames are NOT shipped; resolve against a local nuScenes installation by sample token."
+  },
+  "factual_action": "act_1",
+  "semantic_factual_action": "yield",
+  "masked_state": {
+    "ego_action": "act_1",
+    "v1": "val_1",
+    "v2": false,
+    "v3": false,
+    "v4": "val_3",
+    "v5": "val_1",
+    "v6": false,
+    "v7": "val_1",
+    "v8": "val_3",
+    "v9": true
+  },
+  "semantic_state": {
+    "ego_action": "yield",
+    "traffic_light_state": "none",
+    "pedestrian_presence": false,
+    "front_obstacle_presence": false,
+    "pedestrian_crossing_status": "none",
+    "scene_location": "boston-seaport",
+    "two_wheeler_presence": false,
+    "traffic_sign_state": "none",
+    "vehicle_density": "medium",
+    "adjacent_lane_blocked": true
+  },
+  "roles": {
+    "primary_factors": [
+      "v9"
+    ],
+    "contextual_factors": [
+      "v5",
+      "v8"
+    ]
+  },
+  "intervention": {
+    "variable": "v9",
+    "semantic_variable": "adjacent_lane_blocked",
+    "source_value": true,
+    "target_value": false,
+    "coupled_updates": {
+      "ego_action": "act_2"
+    },
+    "id": "bd_remove_adjacent_lane_blocked"
+  },
+  "expected": {
+    "cf_action": "act_2",
+    "semantic_cf_action": "go",
+    "effect": "must_change",
+    "changed_factors": [
+      "v9",
+      "ego_action"
+    ],
+    "preserved_factors": [
+      "v3",
+      "v4",
+      "v2",
+      "v5",
+      "v1",
+      "v7",
+      "v6",
+      "v8"
+    ],
+    "graph_gate": "can_change"
+  },
+  "model_outputs": {
+    "qwen3vl_2b": {
+      "pred_cf_action": "act_1",
+      "semantic_pred_cf_action": "yield",
+      "pred_effect": "must_keep",
+      "changed_factors": [
+        "v9"
+      ],
+      "used_graph_gate": "can_change",
+      "rationale": "The intervention sets v9 from true to false. Since gate.can_change_ego_action is true, we recompute ego_action using the action rules. v9 is action_relevant_primary_factor, so it triggers act_1. The factual action is act_1, so pred_cf_action is act_1. Since pred_cf_action matches the factual action, pred_effect is must_keep. However, the intervention changes v9, so it is included in changed_factors. The pred_consequence_type is action_changing because the ego action changes.",
+      "parse_error": false
+    }
+  },
+  "audit": {
+    "qwen3vl_2b": {
+      "available": true,
+      "parse_error": false,
+      "action_correct": false,
+      "effect_correct": false,
+      "factors_correct": false,
+      "overall_correct": false
+    }
+  }
+}

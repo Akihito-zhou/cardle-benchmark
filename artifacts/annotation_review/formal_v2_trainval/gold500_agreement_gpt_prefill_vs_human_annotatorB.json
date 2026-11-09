@@ -1,0 +1,7 @@
+{
+  "comparison": "gpt_prefill_vs_human_annotatorB",
+  "stream_a": "artifacts/annotation_review/formal_v2_trainval/vlm_label_judge_gpt54mini_1500_calibrated.jsonl",
+  "stream_b": "resources/annotations/formal_gold_v2_trainval/final",
+  "common_samples": 248,
+  "note": "With the default streams this is GPT-draft vs human-reviewed-gold agreement (annotation-assistance calibration), not human-human inter-annotator agreement."
+}

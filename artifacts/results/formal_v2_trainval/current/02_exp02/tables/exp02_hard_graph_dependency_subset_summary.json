@@ -1,0 +1,21 @@
+{
+  "source_records": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_20260511/B2_direct_state/records.jsonl",
+  "record_count": 200,
+  "sample_count": 200,
+  "expected_effect_distribution": {
+    "must_change": 100,
+    "must_keep": 100
+  },
+  "action_relevant_effect_distribution": {
+    "must_change": 200
+  },
+  "intervention_variable_distribution": {
+    "adjacent_lane_blocked": 10,
+    "front_obstacle_presence": 38,
+    "pedestrian_crossing_status": 6,
+    "pedestrian_presence": 2,
+    "traffic_light_state": 28,
+    "traffic_sign_state": 16,
+    "vehicle_density": 100
+  }
+}

@@ -1,0 +1,45 @@
+experiment:
+  id: exp03_formal_v2_trainval_gold500_revised_full_v3_1_20260606
+  description: >
+    Revised Exp03 full gold500 v3.1 run over validated layered graph records.
+    This version uses the formal30-vetted human-facing advice schema, separates
+    driver advice from the engineer trace, prevents counterfactual leakage in
+    driver_advice_text, and reports graph-layer failure localization.
+  prompt_version: v3.1
+  output_subdir: ../results/formal_v2_trainval/current/03_exp03/runs/exp03_formal_v2_trainval_gold500_revised_full_v3_1_20260606
+  records_filename: records.jsonl
+  manifest_filename: selected_records.jsonl
+  summary_filename: summary.json
+  resolved_config_filename: resolved_config.yaml
+  experiment_summary_filename: summary.json
+
+dataset:
+  id: gold500
+  role: primary_revised_full_v3_1
+
+graph_records:
+  id: formal_gold_v2_trainval_gold500_layered_annotation_graphs
+  path: artifacts/graphs/formal_gold_v2_trainval_gold500_20260511/records.jsonl
+  graph_key: layered_graph
+
+selection:
+  subset_id: gold500_exp03_revised_full_v3_1
+  policy: all
+  limit: 0
+
+conditions:
+  - id: C0_direct_scene_advice
+    description: Direct advice from scene/state facts, no explicit graph.
+    family: direct_scene_advice_prompt
+
+  - id: C1_structured_state_advice
+    description: Structured-state advice with factor annotations but no graph topology.
+    family: structured_state_advice_prompt
+
+  - id: C2_graph_conditioned_advice
+    description: Advice conditioned on validated causal graph facts.
+    family: graph_conditioned_advice_prompt
+
+  - id: C3_graph_trace_advice
+    description: Advice conditioned on validated graph facts plus rule-derived counterfactual trace.
+    family: graph_trace_conditioned_advice_prompt

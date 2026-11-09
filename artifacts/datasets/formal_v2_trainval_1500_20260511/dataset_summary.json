@@ -1,0 +1,36 @@
+{
+  "candidate_json_count": 1500,
+  "canonical_review_export": "artifacts\\annotation_review\\formal_v2_trainval\\human_review_gallery_gpt54mini_1500\\human_review_export_gpt54mini_1500.jsonl",
+  "dataset_id": "formal_v2_trainval_1500_20260511",
+  "gpt_silver_count": 1000,
+  "human_gold_action_counts": {
+    "go": 258,
+    "stop": 154,
+    "yield": 88
+  },
+  "human_gold_count": 500,
+  "human_gold_scene_counts": {
+    "adjacent_lane_interaction": 12,
+    "frontal_obstacle_interaction": 45,
+    "mixed_interaction": 20,
+    "normal_driving": 224,
+    "pedestrian_interaction": 44,
+    "traffic_light_interaction": 122,
+    "traffic_sign_interaction": 33
+  },
+  "link_log": {
+    "gold/human_gold_500.jsonl": "hardlink",
+    "review/assisted_review_report_1500.csv": "hardlink",
+    "review/assisted_review_summary_1500.json": "hardlink",
+    "review/gold_topup68_promotion_summary.json": "hardlink",
+    "review/gold_topup68_review_gallery.html": "hardlink",
+    "review/gold_topup68_review_queue.csv": "hardlink",
+    "review/human_review_plan_1500.csv": "hardlink",
+    "review/review_export_1500.jsonl": "hardlink",
+    "silver/gpt_silver_1000.predictions.jsonl": "hardlink",
+    "sources/openai_goldcal_todo1068_merged.predictions.jsonl": "hardlink",
+    "sources/openai_initial_prefill_1500.predictions.jsonl": "hardlink"
+  },
+  "selected_core_count": 1500,
+  "source_candidate_json_dir": "resources\\annotations\\formal_v2_trainval\\auto_reviewed_candidates_gpt54mini_1500"
+}

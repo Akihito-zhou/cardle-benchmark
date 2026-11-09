@@ -1,0 +1,26 @@
+{
+  "backup": "artifacts\\annotation_review\\formal_v2_trainval\\gold_topup68_gpt54mini_20260511\\human_review_export_gpt54mini_1500.before_topup68.jsonl",
+  "correction_counts": {
+    "nonblocking_side_construction_context_only": 2,
+    "red_light_priority_over_crossing_pedestrian": 3
+  },
+  "human_export": "artifacts\\annotation_review\\formal_v2_trainval\\human_review_gallery_gpt54mini_1500\\human_review_export_gpt54mini_1500.jsonl",
+  "promoted_count": 68,
+  "promoted_records": "artifacts\\annotation_review\\formal_v2_trainval\\gold_topup68_gpt54mini_20260511\\gold_topup68_promoted_records.jsonl",
+  "status_counts": {
+    "('correct', 'yes')": 500,
+    "('todo', '')": 1000
+  },
+  "topup_action_counts": {
+    "go": 42,
+    "stop": 13,
+    "yield": 13
+  },
+  "topup_scene_counts": {
+    "frontal_obstacle_interaction": 10,
+    "normal_driving": 42,
+    "pedestrian_interaction": 5,
+    "traffic_light_interaction": 4,
+    "traffic_sign_interaction": 7
+  }
+}

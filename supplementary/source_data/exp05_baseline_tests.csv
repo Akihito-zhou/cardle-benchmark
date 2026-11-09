@@ -1,0 +1,4 @@
+domain,model,model_only_correct,baseline_only_correct,exact_mcnemar_p
+ProofWriter,Qwen3-VL-8B,52,51,1.0000
+ProofWriter,Claude-Sonnet-4.6,40,29,0.2284
+CLUTRR,VARCO-14B,62,50,0.2986

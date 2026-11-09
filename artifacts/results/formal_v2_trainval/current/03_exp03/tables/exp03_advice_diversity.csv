@@ -1,0 +1,5 @@
+run,condition,label,n_advices,unique_ratio,mean_words,p10_words,p50_words,p90_words,top1_prefix_share,top5_prefix_share,top1_prefix
+exp03_formal_v2_trainval_gold500_revised_full_v3_1_20260606,C0_direct_scene_advice,internvl35_8b_revised_full_v3_1_limit0,581,0.2616,12.4,10,11,16,0.2031,0.7418,continue driving cautiously due
+exp03_formal_v2_trainval_gold500_revised_full_v3_1_20260606,C1_structured_state_advice,internvl35_8b_revised_full_v3_1_limit0,580,0.2259,11.5,9,11,15,0.4259,0.7828,continue driving as there
+exp03_formal_v2_trainval_gold500_revised_full_v3_1_20260606,C2_graph_conditioned_advice,internvl35_8b_revised_full_v3_1_limit0,581,0.2685,11.5,9,10,15,0.3563,0.7126,you may proceed as
+exp03_formal_v2_trainval_gold500_revised_full_v3_1_20260606,C3_graph_trace_advice,internvl35_8b_revised_full_v3_1_limit0,581,0.3098,13.7,9,13,17,0.3649,0.7453,proceed with caution as

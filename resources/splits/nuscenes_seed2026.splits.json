@@ -1,0 +1,51 @@
+{
+  "dataset": "CARDLE-nuScenes",
+  "dataset_version": "v1.0-mini",
+  "split_seed": 2026,
+  "split_ratio": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "scene_names": {
+    "train": [
+      "scene-0061",
+      "scene-0916",
+      "scene-0553",
+      "scene-0655",
+      "scene-1094",
+      "scene-0757",
+      "scene-1077"
+    ],
+    "val": [
+      "scene-1100"
+    ],
+    "test": [
+      "scene-0796",
+      "scene-0103"
+    ]
+  },
+  "scene_tokens": {
+    "train": [
+      "cc8c0bf57f984915a77078b10eb33198",
+      "325cef682f064c55a255f2625c533b75",
+      "6f83169d067343658251f72e1dd17dbc",
+      "bebf5f5b2a674631ab5c88fd1aa9e87a",
+      "de7d80a1f5fb4c3e82ce8a4f213b450a",
+      "2fc3753772e241f2ab2cd16a784cc680",
+      "d25718445d89453381c659b9c8734939"
+    ],
+    "val": [
+      "e233467e827140efa4b42d2b4c435855"
+    ],
+    "test": [
+      "c5224b9b454b4ded9b5d2d2634bbda8a",
+      "fcbccedd61424f1b85dcbf8f897f9754"
+    ]
+  },
+  "counts": {
+    "train": 7,
+    "val": 1,
+    "test": 2
+  }
+}

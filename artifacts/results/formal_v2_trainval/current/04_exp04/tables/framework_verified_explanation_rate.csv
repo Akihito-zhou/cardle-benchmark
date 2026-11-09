@@ -1,0 +1,5 @@
+condition,repair,n_records,graph_stage_pass_rate,advice_stage_pass_rate,verified_explanation_rate,verified_wilson_low,verified_wilson_high
+C2_graph_conditioned_advice,none,581,0.5955,0.9828,0.5904,0.5499,0.6296
+C2_graph_conditioned_advice,targeted,581,0.6781,0.9828,0.6730,0.6338,0.7099
+C3_graph_trace_advice,none,581,0.5955,0.9948,0.5904,0.5499,0.6296
+C3_graph_trace_advice,targeted,581,0.6781,0.9948,0.6730,0.6338,0.7099

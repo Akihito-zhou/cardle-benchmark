@@ -1,0 +1,85 @@
+experiment:
+  id: exp02_formal_v2_trainval_silver1000_20260511
+  description: >
+    Diagnostic Exp02 config over the 1000-row GPT-calibrated silver set. This
+    run is auxiliary and must be reported separately from the 500-row human-gold
+    primary table.
+  output_subdir: current/exp02_formal_v2_trainval_silver1000_20260511
+  records_filename: records.jsonl
+  summary_filename: summary.json
+  resolved_config_filename: resolved_config.yaml
+  experiment_summary_filename: summary.json
+
+gold_labels:
+  id: formal_silver_v2_trainval_gpt1000_20260511
+  annotations_dir: resources/annotations/formal_silver_v2_trainval/final
+  manifest: resources/annotations/formal_silver_v2_trainval/manifest.json
+
+exp01_records:
+  id: formal_silver_v2_trainval_gpt1000_layered_annotation_graphs
+  path: artifacts/graphs/formal_silver_v2_trainval_gpt1000_20260511/records.jsonl
+
+naming:
+  artifact_root: artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver1000_20260511
+  intervention_set_pattern: intervention_sets/{set_id}.records.jsonl
+  condition_pattern: "{condition_id}/records.jsonl"
+  track_ids:
+    - TD_silver_graph_reasoning
+
+intervention_sets:
+  - id: silver_graph_all
+    description: GPT-silver variable state with frozen silver interventions.
+    graph_source: gold
+    sample_policy: all_gold
+    exclude_noop_interventions: true
+    exclude_unknown_effects: true
+    exclude_partial_primary_interventions: true
+
+conditions:
+  - id: B0_rule_oracle_silver_graph
+    description: Rule oracle over frozen GPT-silver state.
+    family: rule_oracle
+    graph_source: gold
+    intervention_set_id: silver_graph_all
+
+  - id: B1_rule_engine_silver_graph
+    description: Rule engine over frozen GPT-silver state.
+    family: rule_engine
+    graph_source: gold
+    intervention_set_id: silver_graph_all
+
+  - id: B2_direct_state
+    description: Matched direct-state prompt without explicit graph roles or action gate.
+    family: direct_matched_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: silver_graph_all
+
+  - id: B3_compact_role_graph
+    description: Compact role-graph prompt over silver graph state.
+    family: compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: silver_graph_all
+
+  - id: B3_lite_role_graph
+    description: Lightweight role-gate graph prompt over silver graph state.
+    family: lite_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: silver_graph_all
+
+  - id: B4_natural_graph
+    description: Natural-language graph prompt over silver graph state.
+    family: natural_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: silver_graph_all
+
+  - id: B5_shuffled_compact_role_graph
+    description: Shuffled compact-role negative control.
+    family: shuffled_compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: silver_graph_all
+
+  - id: B6_contradictory_compact_role_graph
+    description: Contradictory compact-role negative control.
+    family: contradictory_compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: silver_graph_all

@@ -1,0 +1,4 @@
+dimension,n_paired,raw_agreement,cohen_kappa,linear_weighted_kappa,quadratic_weighted_kappa,mean_A,mean_B
+human_correctness,200,0.93,0.7774,0.8353,0.8916,1.73,1.77
+human_usefulness,200,0.915,0.6758,0.7503,0.8205,1.77,1.82
+human_causal_faithfulness,200,0.895,0.5674,0.635,0.6955,1.785,1.83

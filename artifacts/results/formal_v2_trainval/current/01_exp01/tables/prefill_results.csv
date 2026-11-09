@@ -1,0 +1,10 @@
+experiment,stage,dataset,model,scope,status,matched_samples,prediction_lines,parse_error_count,scene_type_accuracy,action_accuracy,primary_factor_f1,primary_factor_exact_accuracy,artifact
+Exp01,vlm_prefill,gold500,internvl35_2b,full,completed,500,500,0,0.592,0.63,0.5686,0.546,artifacts/perception/vlm_prefill/formal_v2_trainval/internvl35_2b_gold500.eval.json
+Exp01,vlm_prefill,gold500,internvl35_8b,full,completed,500,500,1,0.56,0.618,0.6026666666666667,0.592,artifacts/perception/vlm_prefill/formal_v2_trainval/internvl35_8b_gold500.eval.json
+Exp01,vlm_prefill,gold500,qwen3vl_2b,full,completed,500,500,67,0.466,0.518,0.5133333333333334,0.512,artifacts/perception/vlm_prefill/formal_v2_trainval/qwen3vl_2b_gold500.eval.json
+Exp01,vlm_prefill,silver1000,internvl35_2b,full,completed,1000,1000,0,0.934,0.924,0.8226666666666667,0.821,artifacts/perception/vlm_prefill/formal_v2_trainval/internvl35_2b_silver1000.eval.json
+Exp01,vlm_prefill,silver1000,internvl35_8b,full,completed,1000,1000,0,0.941,0.934,0.9348333333333334,0.933,artifacts/perception/vlm_prefill/formal_v2_trainval/internvl35_8b_silver1000.eval.json
+Exp01,vlm_prefill,silver1000,qwen3vl_2b,full,completed,1000,1000,60,0.881,0.883,0.8825,0.882,artifacts/perception/vlm_prefill/formal_v2_trainval/qwen3vl_2b_silver1000.eval.json
+Exp01,vlm_prefill,silver_extra_cap8,internvl35_2b,full,completed,416,416,0,0.45913461538461536,0.36778846153846156,0.369356684981685,0.27163461538461536,artifacts/perception/vlm_prefill/formal_v2_trainval/internvl35_2b_silver_extra_cap8.eval.json
+Exp01,vlm_prefill,silver_extra_cap8,internvl35_8b,full,completed,416,416,0,0.40865384615384615,0.3581730769230769,0.2836195054945055,0.23317307692307693,artifacts/perception/vlm_prefill/formal_v2_trainval/internvl35_8b_silver_extra_cap8.eval.json
+Exp01,vlm_prefill,silver_extra_cap8,qwen3vl_2b,full,completed,416,416,53,0.3317307692307692,0.25961538461538464,0.2119391025641026,0.18028846153846154,artifacts/perception/vlm_prefill/formal_v2_trainval/qwen3vl_2b_silver_extra_cap8.eval.json

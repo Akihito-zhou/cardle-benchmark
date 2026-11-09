@@ -1,0 +1,17 @@
+model,model_label,condition,n,advice_action_consistency,primary_factor_f1,causal_chain_completeness,graph_contradiction_rate
+internvl35_8b,InternVL3.5-8B,C0,581,0.695,0.391,0.707,0.305
+internvl35_8b,InternVL3.5-8B,C1,581,0.718,0.988,0.840,0.294
+internvl35_8b,InternVL3.5-8B,C2,581,0.998,0.999,0.844,0.014
+internvl35_8b,InternVL3.5-8B,C3,581,1.000,0.998,0.840,0.000
+qwen3vl_8b,Qwen3-VL-8B,C0,581,0.680,0.437,0.755,0.320
+qwen3vl_8b,Qwen3-VL-8B,C1,581,0.714,0.994,0.867,0.286
+qwen3vl_8b,Qwen3-VL-8B,C2,581,1.000,0.998,0.836,0.000
+qwen3vl_8b,Qwen3-VL-8B,C3,581,1.000,0.997,0.844,0.000
+varco2_14b,VARCO-14B,C0,581,0.663,0.372,0.652,0.337
+varco2_14b,VARCO-14B,C1,581,0.862,0.955,0.735,0.138
+varco2_14b,VARCO-14B,C2,581,1.000,0.759,0.824,0.000
+varco2_14b,VARCO-14B,C3,581,1.000,0.771,0.841,0.000
+qwen3vl_2b,Qwen3-VL-2B,C0,581,0.463,0.321,0.755,0.489
+qwen3vl_2b,Qwen3-VL-2B,C1,581,0.509,0.488,0.843,0.485
+qwen3vl_2b,Qwen3-VL-2B,C2,581,0.909,0.674,0.775,0.091
+qwen3vl_2b,Qwen3-VL-2B,C3,581,0.974,0.577,0.827,0.022

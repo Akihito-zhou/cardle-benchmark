@@ -1,0 +1,7 @@
+arm,eligible_samples,candidates,quota,selected
+change: remove constraint -> go (annotation-native),165,165,60,60
+change: add constraint go -> stop (synthesized),258,1012,60,60
+change: add constraint go -> yield (synthesized),249,249,60,60
+"keep: go sample, no action change (annotation-native)",,115,60,60
+"keep: stop sample, no action change (synthesized)",,369,60,60
+"keep: yield sample, no action change (synthesized)",,27,60,12

@@ -1,0 +1,39 @@
+{
+  "action_counts": {
+    "go": 938,
+    "stop": 40,
+    "yield": 22
+  },
+  "annotation_dir": "resources\\annotations\\formal_silver_v2_trainval\\final",
+  "annotation_set_id": "formal_silver_v2_trainval_gpt1000_20260511",
+  "created_at_utc": "2026-05-11T09:00:07.333902+00:00",
+  "files": {
+    "flat_graphs": "artifacts\\graphs\\formal_silver_v2_trainval_gpt1000_20260511\\flat_graphs.jsonl",
+    "layered_graphs": "artifacts\\graphs\\formal_silver_v2_trainval_gpt1000_20260511\\layered_graphs.jsonl",
+    "records": "artifacts\\graphs\\formal_silver_v2_trainval_gpt1000_20260511\\records.jsonl",
+    "validation_summary": "artifacts\\graphs\\formal_silver_v2_trainval_gpt1000_20260511\\validation_summary.json"
+  },
+  "graph_set_id": "graphs_silver_v2_trainval_gpt1000_20260511",
+  "layer_counts": {
+    "L0_perception_evidence": 2654,
+    "L1_scene_understanding": 10000,
+    "L2_planning_constraints": 8000,
+    "L3_counterfactual_reasoning": 77,
+    "L4_driving_advice": 1000
+  },
+  "output_dir": "artifacts\\graphs\\formal_silver_v2_trainval_gpt1000_20260511",
+  "primary_factor_counts": {
+    "adjacent_lane_blocked": 13,
+    "front_obstacle_presence": 20,
+    "no_active_hazard": 938,
+    "pedestrian_crossing_status": 3,
+    "traffic_light_state": 20,
+    "traffic_sign_state": 20,
+    "vehicle_density": 1
+  },
+  "sample_count": 1000,
+  "set_type": "gpt_silver",
+  "validation_error_count": 0,
+  "validation_errors": {},
+  "validation_ok": true
+}

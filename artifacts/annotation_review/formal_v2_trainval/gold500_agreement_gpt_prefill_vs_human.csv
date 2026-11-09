@@ -1,0 +1,13 @@
+comparison,variable,n,percent_agreement,cohen_kappa,krippendorff_alpha,category_count
+gpt_prefill_vs_human,gold_action,497,0.5895,0.2934,0.2762,3
+gpt_prefill_vs_human,scene_type,497,0.5936,0.4100,0.4051,7
+gpt_prefill_vs_human,pedestrian_presence,497,0.8994,0.7495,0.7483,2
+gpt_prefill_vs_human,pedestrian_crossing_status,497,0.8209,0.5094,0.5069,4
+gpt_prefill_vs_human,traffic_light_state,497,0.8089,0.5672,0.5652,5
+gpt_prefill_vs_human,front_obstacle_presence,497,0.7726,0.3023,0.2853,2
+gpt_prefill_vs_human,adjacent_lane_blocked,497,0.9135,0.0684,0.0407,2
+gpt_prefill_vs_human,vehicle_density,497,0.4547,0.2083,0.1304,3
+gpt_prefill_vs_human,two_wheeler_presence,497,0.8571,0.5359,0.5289,2
+gpt_prefill_vs_human,primary_factors,497,0.5392,0.3195,0.3132,24
+gpt_prefill_vs_human,contextual_factors,497,0.1670,0.1196,0.0745,65
+gpt_prefill_vs_human,macro_average,497,,0.3712,0.3522,

@@ -1,0 +1,54 @@
+{
+  "sample_count": 5000,
+  "candidate_count": 5000,
+  "auto_passed_count": 433,
+  "needs_human_confirmation_count": 1067,
+  "pending_vlm_count": 3500,
+  "human_review_plan_count": 1500,
+  "target_human_gold_count": 1500,
+  "review_plan_reason_counts": {
+    "required_conflict_review": 1067,
+    "target_gold_topup": 391,
+    "auto_pass_audit_sample": 42
+  },
+  "vlm_prediction_available_count": 1500,
+  "safe_fix_count": 1475,
+  "triage_category_counts": {
+    "auto_pass": 433,
+    "major_conflict": 1067,
+    "pending_vlm": 3500
+  },
+  "conflict_severity_counts": {
+    "none": 433,
+    "major": 1067,
+    "pending": 3500
+  },
+  "candidate_adjudication_status_counts": {
+    "auto_passed": 433,
+    "needs_human_confirmation": 1067,
+    "pending_vlm_audit": 3500
+  },
+  "conflict_count_distribution": {
+    "0": 3933,
+    "4": 429,
+    "3": 386,
+    "5": 169,
+    "6": 33,
+    "2": 10,
+    "1": 38,
+    "7": 2
+  },
+  "selection_policy": {
+    "auto_pass_audit_rate": 0.1,
+    "minor_conflict_review_rate": 0.35,
+    "pending_vlm_review_rate": 0.0,
+    "selection_seed": 2026,
+    "policy_note": "Main paper metrics should use human-confirmed rows from the review plan. All 5000 candidates remain a VLM-assisted silver-scale diagnostic set."
+  },
+  "drafts_dir": "resources\\annotations\\formal_v2_trainval\\drafts",
+  "output_dir": "resources\\annotations\\formal_v2_trainval\\auto_reviewed_candidates_gpt54mini_1500",
+  "report_csv": "artifacts\\annotation_review\\formal_v2_trainval\\assisted_review_report_gpt54mini_1500.csv",
+  "summary_path": "artifacts\\annotation_review\\formal_v2_trainval\\assisted_review_summary_gpt54mini_1500.json",
+  "review_plan_csv": "artifacts\\annotation_review\\formal_v2_trainval\\human_review_plan_gpt54mini_1500.csv",
+  "vlm_predictions_path": "artifacts\\perception\\vlm_prefill\\formal_v2_trainval\\openai_gpt54_mini_annotation_prefill_1500.predictions.jsonl"
+}

@@ -1,0 +1,48 @@
+{
+  "source_run": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_hard_v2_20260610",
+  "conditions": {
+    "M_B2a_state_only_no_rules": {
+      "source_condition": "B2a_state_only_no_rules",
+      "record_count": 312
+    },
+    "M_B2b_state_plus_rules": {
+      "source_condition": "B2b_state_plus_rules",
+      "record_count": 312
+    },
+    "M_B3_compact_role_graph": {
+      "source_condition": "B3_compact_role_graph",
+      "record_count": 312
+    },
+    "M_B6_contradictory_compact_role_graph": {
+      "source_condition": "B6_contradictory_compact_role_graph",
+      "record_count": 312
+    },
+    "M_B8_minimal_pair_role_graph": {
+      "source_condition": "B8_minimal_pair_role_graph",
+      "record_count": 624
+    }
+  },
+  "leak_errors": [],
+  "consistency_errors": [],
+  "rule_engine_mismatches": [],
+  "shortcut_floor": {
+    "record_count": 312,
+    "always_factual_action_accuracy": 0.4230769230769231,
+    "majority_action": "go",
+    "majority_action_accuracy": 0.38461538461538464,
+    "expected_action_distribution": {
+      "go": 120,
+      "stop": 120,
+      "yield": 72
+    },
+    "expected_effect_distribution": {
+      "must_change": 180,
+      "must_keep": 132
+    },
+    "note": "Masked actions are record-seeded permutations of act_1/act_2/act_3, so a global majority-token guesser has no advantage over the always-factual heuristic; these rates bound the no-graph floor."
+  },
+  "leak_error_count": 0,
+  "consistency_error_count": 0,
+  "rule_engine_mismatch_count": 0,
+  "passed": true
+}

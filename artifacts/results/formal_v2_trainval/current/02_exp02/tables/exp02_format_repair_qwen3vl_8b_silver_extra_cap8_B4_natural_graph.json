@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_silver_extra_cap8_20260520/B4_natural_graph/predictions_qwen3vl_8b.jsonl",
+      "record_count": 147,
+      "parse_error_before": 0,
+      "parse_error_after": 0,
+      "format_repaired_count": 0,
+      "unrepaired_count": 0,
+      "written": false
+    }
+  ],
+  "file_count": 1,
+  "record_count": 147,
+  "parse_error_before": 0,
+  "parse_error_after": 0,
+  "format_repaired_count": 0,
+  "unrepaired_count": 0
+}

@@ -1,0 +1,43 @@
+experiment:
+  id: exp03_formal_v2_trainval_gold500_full_20260603
+  description: >
+    Exp03 full gold500 run over validated causal graph records.
+    This run exports all eligible gold500 intervention records and uses the
+    post-smoke v3 advice prompt/schema.
+  output_subdir: current/exp03_formal_v2_trainval_gold500_full_20260603
+  records_filename: records.jsonl
+  manifest_filename: selected_records.jsonl
+  summary_filename: summary.json
+  resolved_config_filename: resolved_config.yaml
+  experiment_summary_filename: summary.json
+
+dataset:
+  id: gold500
+  role: primary_full
+
+graph_records:
+  id: formal_gold_v2_trainval_gold500_layered_annotation_graphs
+  path: artifacts/graphs/formal_gold_v2_trainval_gold500_20260511/records.jsonl
+  graph_key: layered_graph
+
+selection:
+  subset_id: gold500_exp03_full
+  policy: all
+  limit: 0
+
+conditions:
+  - id: C0_direct_scene_advice
+    description: Direct advice from scene/state facts, no explicit graph.
+    family: direct_scene_advice_prompt
+
+  - id: C1_structured_state_advice
+    description: Structured-state advice with factor annotations but no graph topology.
+    family: structured_state_advice_prompt
+
+  - id: C2_graph_conditioned_advice
+    description: Advice conditioned on validated causal graph facts.
+    family: graph_conditioned_advice_prompt
+
+  - id: C3_graph_trace_advice
+    description: Advice conditioned on validated graph facts plus rule-derived counterfactual trace.
+    family: graph_trace_conditioned_advice_prompt

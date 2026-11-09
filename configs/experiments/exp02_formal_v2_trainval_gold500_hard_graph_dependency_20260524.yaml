@@ -1,0 +1,68 @@
+experiment:
+  id: exp02_formal_v2_trainval_gold500_hard_graph_dependency_20260524
+  description: >
+    Hard graph-dependency Exp02 rerun over a balanced 200-record subset of the
+    human-reviewed gold core. This config is designed to test whether models
+    rely on graph roles/gates rather than state-only shortcuts.
+  output_subdir: current/exp02_formal_v2_trainval_gold500_hard_graph_dependency_20260524
+  records_filename: records.jsonl
+  summary_filename: summary.json
+  resolved_config_filename: resolved_config.yaml
+  experiment_summary_filename: summary.json
+
+gold_labels:
+  id: formal_gold_v2_trainval_gold500_20260511
+  annotations_dir: resources/annotations/formal_gold_v2_trainval/final
+  manifest: resources/annotations/formal_gold_v2_trainval/manifest.json
+
+exp01_records:
+  id: formal_gold_v2_trainval_gold500_layered_annotation_graphs
+  path: artifacts/graphs/formal_gold_v2_trainval_gold500_20260511/records.jsonl
+
+naming:
+  artifact_root: artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_hard_graph_dependency_20260524
+  intervention_set_pattern: intervention_sets/{set_id}.records.jsonl
+  condition_pattern: "{condition_id}/records.jsonl"
+  track_ids:
+    - TH_gold_graph_dependency_hard200
+
+intervention_sets:
+  - id: gold_graph_hard200
+    description: Balanced hard subset selected from gold500 Exp02 records.
+    graph_source: gold
+    sample_policy: all_gold
+    record_manifest: artifacts/results/formal_v2_trainval/current/02_exp02/tables/exp02_hard_graph_dependency_subset_record_ids.txt
+    exclude_noop_interventions: true
+    exclude_unknown_effects: true
+    exclude_partial_primary_interventions: true
+
+conditions:
+  - id: B2a_state_only_no_rules
+    description: State-only prompt without explicit graph, action gate, or general action rules.
+    family: direct_state_no_rules_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_hard200
+
+  - id: B2b_state_plus_rules
+    description: State plus general action rules, without explicit graph roles or action gate.
+    family: direct_matched_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_hard200
+
+  - id: B3_compact_role_graph
+    description: Correct compact role-graph prompt over the hard subset.
+    family: compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_hard200
+
+  - id: B6_contradictory_compact_role_graph
+    description: Contradictory compact-role negative control over the hard subset.
+    family: contradictory_compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_hard200
+
+  - id: B8_minimal_pair_role_graph
+    description: Minimal same-state role/gate pairs; expected answer changes only with graph role.
+    family: role_swap_minimal_pair_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_hard200

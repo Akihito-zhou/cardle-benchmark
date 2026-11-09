@@ -1,0 +1,20 @@
+{
+  "records": 312,
+  "differing_targets": 240,
+  "same_target_records": 72,
+  "ambiguous_correct_package_records": 22,
+  "hosted_correct_package_errors": {
+    "gpt54": {
+      "correct_package_errors": 7,
+      "of_which_ambiguous": 7
+    },
+    "sonnet46": {
+      "correct_package_errors": 5,
+      "of_which_ambiguous": 5
+    },
+    "gemini31pro": {
+      "correct_package_errors": 0,
+      "of_which_ambiguous": 0
+    }
+  }
+}

@@ -1,0 +1,120 @@
+experiment:
+  id: exp01_graph_construction_formal_gold_v1_pilot
+  description: >
+    Pilot Exp01 run aligned with the full-trainval design: structured-only,
+    flat VLM prefill, 2B layered graph, 8B layered graph, and no-graph ablation.
+  output_subdir: current/exp01_graph_construction_formal_gold_v1_pilot
+  checkpoint_filename: checkpoint.json
+  records_filename: records.jsonl
+  resolved_config_filename: resolved_config.yaml
+  summary_filename: summary.json
+  experiment_summary_filename: summary.json
+
+dataset:
+  adapter: nuscenes
+  split_file: resources/splits/nuscenes_seed2026.splits.json
+  splits:
+    - train
+    - val
+    - test
+  max_scenes_per_split:
+  samples_per_scene: 0
+  sensor_channels:
+    - CAM_FRONT
+    - CAM_FRONT_LEFT
+    - CAM_FRONT_RIGHT
+    - LIDAR_TOP
+
+runtime:
+  resume: false
+  checkpoint_flush_interval: 1
+
+annotation_scope:
+  policy_version: v1_front_triplet
+  camera_scope:
+    - CAM_FRONT
+    - CAM_FRONT_LEFT
+    - CAM_FRONT_RIGHT
+  vehicle_density_distance_hint_m: 30
+
+gold_labels:
+  enabled: true
+  id: formal_gold_v1
+  annotations_dir: resources/annotations/formal_gold_v1/final
+  manifest: resources/annotations/formal_gold_v1/manifest.json
+
+perception_prefill:
+  enabled: false
+  path: artifacts/perception/vlm_prefill/formal_gold_v1/internvl35_2b_prompt_v6_ego_features.predictions.jsonl
+  field: normalized_prefill
+
+graph_builder:
+  type: heuristic_causal_graph
+  pedestrian_stop_distance_m: 15.0
+  obstacle_stop_distance_m: 10.0
+  vehicle_medium_density_count: 4
+  vehicle_high_density_count: 8
+
+intervention_engine:
+  type: symbolic_rule_engine
+  max_interventions_per_sample: 3
+
+model:
+  type: template_frozen_explanation_model
+  backend_name: template-local
+  prompt_style: factor_first
+  include_counterfactual: true
+
+verifier:
+  type: rule_based_verifier
+
+variants:
+  - id: S0_structured_only_graph
+    description: Structured graph from nuScenes metadata without visual prefill.
+    graph_builder:
+      type: heuristic_causal_graph
+    model:
+      prompt_style: factor_first
+
+  - id: S1_2b_prefill_flat_graph
+    description: InternVL3.5-2B factor extraction with a non-layered graph.
+    perception_prefill:
+      enabled: true
+      path: artifacts/perception/vlm_prefill/formal_gold_v1/internvl35_2b_prompt_v6_ego_features.predictions.jsonl
+      field: normalized_prefill
+    graph_builder:
+      type: heuristic_causal_graph
+      enable_layered_graph: false
+    model:
+      prompt_style: factor_first
+
+  - id: G1_2b_prefill_layered_graph
+    description: "Main pilot graph constructor: InternVL3.5-2B prefill plus layered graph."
+    perception_prefill:
+      enabled: true
+      path: artifacts/perception/vlm_prefill/formal_gold_v1/internvl35_2b_prompt_v6_ego_features.predictions.jsonl
+      field: normalized_prefill
+    graph_builder:
+      type: heuristic_causal_graph
+      enable_layered_graph: true
+    model:
+      prompt_style: factor_first
+
+  - id: G2_8b_prefill_layered_graph
+    description: "Model-scale ablation: InternVL3.5-8B prefill plus layered graph."
+    perception_prefill:
+      enabled: true
+      path: artifacts/perception/vlm_prefill/formal_gold_v1/internvl35_8b_prompt_v6_ego_features_reparsed_renorm.predictions.jsonl
+      field: normalized_prefill
+    graph_builder:
+      type: heuristic_causal_graph
+      enable_layered_graph: true
+    model:
+      prompt_style: factor_first
+
+  - id: A0_no_graph_direct_state
+    description: No explicit graph; direct state/action ablation.
+    graph_builder:
+      type: null_graph
+    model:
+      prompt_style: direct

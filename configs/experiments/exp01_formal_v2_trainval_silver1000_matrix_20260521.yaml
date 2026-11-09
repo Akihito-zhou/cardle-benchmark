@@ -1,0 +1,145 @@
+experiment:
+  id: exp01_formal_v2_trainval_silver1000_matrix_20260521
+  description: >
+    Unified Exp01 matrix for the frozen 1000-row GPT-calibrated silver set.
+    Shared A0/A1 baselines are dataset-level conditions; every VLM model must
+    run the same A2 flat-graph and A3 layered-graph conditions.
+  output_subdir: current/exp01_formal_v2_trainval_silver1000_matrix_20260521
+  checkpoint_filename: checkpoint.json
+  records_filename: records.jsonl
+  resolved_config_filename: resolved_config.yaml
+  summary_filename: summary.json
+  experiment_summary_filename: summary.json
+
+dataset:
+  adapter: nuscenes
+  split_file: resources/splits/nuscenes_trainval_seed2026.splits.json
+  sample_ids_file: artifacts/datasets/formal_v2_trainval_1500_20260511/manifests/gpt_silver_1000_sample_ids.txt
+  splits:
+    - train
+    - val
+    - test
+  max_scenes_per_split:
+  samples_per_scene: 0
+  sensor_channels:
+    - CAM_FRONT
+    - CAM_FRONT_LEFT
+    - CAM_FRONT_RIGHT
+    - LIDAR_TOP
+
+runtime:
+  resume: true
+  checkpoint_flush_interval: 1
+
+gold_labels:
+  enabled: true
+  id: formal_silver_v2_trainval_gpt1000_20260511
+  annotations_dir: resources/annotations/formal_silver_v2_trainval/final
+  manifest: resources/annotations/formal_silver_v2_trainval/manifest.json
+
+perception_prefill:
+  enabled: false
+  field: normalized_prefill
+
+graph_builder:
+  type: heuristic_causal_graph
+  pedestrian_stop_distance_m: 15.0
+  obstacle_stop_distance_m: 10.0
+  vehicle_medium_density_count: 4
+  vehicle_high_density_count: 8
+
+intervention_engine:
+  type: symbolic_rule_engine
+  max_interventions_per_sample: 3
+
+model:
+  type: template_frozen_explanation_model
+  backend_name: template-local
+  prompt_style: factor_first
+  include_counterfactual: true
+
+verifier:
+  type: rule_based_verifier
+
+variants:
+  - id: A0_no_graph_direct_state
+    description: Shared no-explicit-graph direct-state baseline.
+    graph_builder:
+      type: null_graph
+    model:
+      prompt_style: direct
+
+  - id: A1_structured_only_graph
+    description: Shared structured-only graph baseline from metadata.
+    graph_builder:
+      type: heuristic_causal_graph
+      enable_layered_graph: true
+      action_policy: graph_boundary_v2
+    model:
+      prompt_style: factor_first
+
+  - id: internvl35_2b__A2_flat_graph
+    description: InternVL3.5-2B visual variables plus flat graph-derived action.
+    perception_prefill:
+      enabled: true
+      path: artifacts/perception/vlm_prefill/formal_v2_trainval/internvl35_2b_silver1000.predictions.jsonl
+      field: normalized_prefill
+    graph_builder:
+      type: heuristic_causal_graph
+      enable_layered_graph: false
+      action_policy: graph_boundary_v2
+
+  - id: internvl35_2b__A3_layered_graph
+    description: InternVL3.5-2B visual variables plus layered graph-derived action.
+    perception_prefill:
+      enabled: true
+      path: artifacts/perception/vlm_prefill/formal_v2_trainval/internvl35_2b_silver1000.predictions.jsonl
+      field: normalized_prefill
+    graph_builder:
+      type: heuristic_causal_graph
+      enable_layered_graph: true
+      action_policy: graph_boundary_v2
+
+  - id: qwen3vl_2b__A2_flat_graph
+    description: Qwen3-VL-2B visual variables plus flat graph-derived action.
+    perception_prefill:
+      enabled: true
+      path: artifacts/perception/vlm_prefill/formal_v2_trainval/qwen3vl_2b_silver1000.predictions.jsonl
+      field: normalized_prefill
+    graph_builder:
+      type: heuristic_causal_graph
+      enable_layered_graph: false
+      action_policy: graph_boundary_v2
+
+  - id: qwen3vl_2b__A3_layered_graph
+    description: Qwen3-VL-2B visual variables plus layered graph-derived action.
+    perception_prefill:
+      enabled: true
+      path: artifacts/perception/vlm_prefill/formal_v2_trainval/qwen3vl_2b_silver1000.predictions.jsonl
+      field: normalized_prefill
+    graph_builder:
+      type: heuristic_causal_graph
+      enable_layered_graph: true
+      action_policy: graph_boundary_v2
+
+  - id: internvl35_8b__A2_flat_graph
+    description: InternVL3.5-8B visual variables plus flat graph-derived action.
+    perception_prefill:
+      enabled: true
+      path: artifacts/perception/vlm_prefill/formal_v2_trainval/internvl35_8b_silver1000.predictions.jsonl
+      field: normalized_prefill
+    graph_builder:
+      type: heuristic_causal_graph
+      enable_layered_graph: false
+      action_policy: graph_boundary_v2
+
+  - id: internvl35_8b__A3_layered_graph
+    description: InternVL3.5-8B visual variables plus layered graph-derived action.
+    perception_prefill:
+      enabled: true
+      path: artifacts/perception/vlm_prefill/formal_v2_trainval/internvl35_8b_silver1000.predictions.jsonl
+      field: normalized_prefill
+    graph_builder:
+      type: heuristic_causal_graph
+      enable_layered_graph: true
+      action_policy: graph_boundary_v2

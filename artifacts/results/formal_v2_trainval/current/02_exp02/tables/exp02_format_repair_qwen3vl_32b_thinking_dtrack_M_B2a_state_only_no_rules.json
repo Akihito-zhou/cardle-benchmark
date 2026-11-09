@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_masked_track_v2_20260610/M_B2a_state_only_no_rules/predictions_qwen3vl_32b_thinking.jsonl",
+      "record_count": 312,
+      "parse_error_before": 312,
+      "parse_error_after": 312,
+      "format_repaired_count": 0,
+      "unrepaired_count": 312,
+      "written": false
+    }
+  ],
+  "file_count": 1,
+  "record_count": 312,
+  "parse_error_before": 312,
+  "parse_error_after": 312,
+  "format_repaired_count": 0,
+  "unrepaired_count": 312
+}

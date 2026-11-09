@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_hard_v2_20260610/B3_compact_role_graph/predictions_internvl35_2b.jsonl",
+      "record_count": 312,
+      "parse_error_before": 5,
+      "parse_error_after": 0,
+      "format_repaired_count": 5,
+      "unrepaired_count": 0,
+      "written": true
+    }
+  ],
+  "file_count": 1,
+  "record_count": 312,
+  "parse_error_before": 5,
+  "parse_error_after": 0,
+  "format_repaired_count": 5,
+  "unrepaired_count": 0
+}

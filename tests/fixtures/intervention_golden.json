@@ -1,0 +1,163 @@
+{
+  "R10_empty_fallback": [
+    {
+      "coupled_updates": {
+        "ego_action": "yield"
+      },
+      "legality_rule": "Added traffic must remain in-distribution for the benchmark split.",
+      "reason": "Inject denser traffic as a fallback stress test for counterfactual sensitivity.",
+      "target_value": "high",
+      "variable_name": "vehicle_density"
+    }
+  ],
+  "R11_many_truncate": [
+    {
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "legality_rule": "Pedestrian-state removal is only a benchmark counterfactual and must not imply unsafe real-world behavior.",
+      "reason": "Remove the ego-path pedestrian crossing/waiting state to test action sensitivity.",
+      "target_value": "none",
+      "variable_name": "pedestrian_crossing_status"
+    },
+    {
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "legality_rule": "Obstacle removal must preserve the rest of the scene semantics.",
+      "reason": "Remove the blocking obstacle to test action sensitivity.",
+      "target_value": false,
+      "variable_name": "front_obstacle_presence"
+    },
+    {
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "legality_rule": "Lane-availability interventions must preserve road topology.",
+      "reason": "Open the adjacent lane to test whether maneuver-space constraint drives the advice.",
+      "target_value": false,
+      "variable_name": "adjacent_lane_blocked"
+    }
+  ],
+  "R1_ped_crossing": [
+    {
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "legality_rule": "Pedestrian-state removal is only a benchmark counterfactual and must not imply unsafe real-world behavior.",
+      "reason": "Remove the ego-path pedestrian crossing/waiting state to test action sensitivity.",
+      "target_value": "none",
+      "variable_name": "pedestrian_crossing_status"
+    }
+  ],
+  "R2_ped_presence": [
+    {
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "legality_rule": "Pedestrian removal is only a benchmark counterfactual and must not imply unsafe real-world behavior.",
+      "reason": "Remove the nearby pedestrian to test whether the stop decision is causally grounded.",
+      "target_value": false,
+      "variable_name": "pedestrian_presence"
+    }
+  ],
+  "R3_ped_both_elif": [
+    {
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "legality_rule": "Pedestrian-state removal is only a benchmark counterfactual and must not imply unsafe real-world behavior.",
+      "reason": "Remove the ego-path pedestrian crossing/waiting state to test action sensitivity.",
+      "target_value": "none",
+      "variable_name": "pedestrian_crossing_status"
+    }
+  ],
+  "R4_obstacle": [
+    {
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "legality_rule": "Obstacle removal must preserve the rest of the scene semantics.",
+      "reason": "Remove the blocking obstacle to test action sensitivity.",
+      "target_value": false,
+      "variable_name": "front_obstacle_presence"
+    }
+  ],
+  "R5_lane": [
+    {
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "legality_rule": "Lane-availability interventions must preserve road topology.",
+      "reason": "Open the adjacent lane to test whether maneuver-space constraint drives the advice.",
+      "target_value": false,
+      "variable_name": "adjacent_lane_blocked"
+    }
+  ],
+  "R6_density_high": [
+    {
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "legality_rule": "Traffic-density changes must keep the same road topology and scenario type.",
+      "reason": "Reduce surrounding traffic to test whether yield behavior is density-driven.",
+      "target_value": "low",
+      "variable_name": "vehicle_density"
+    }
+  ],
+  "R6b_density_low_nofire": [
+    {
+      "coupled_updates": {
+        "ego_action": "yield"
+      },
+      "legality_rule": "Added traffic must remain in-distribution for the benchmark split.",
+      "reason": "Inject denser traffic as a fallback stress test for counterfactual sensitivity.",
+      "target_value": "high",
+      "variable_name": "vehicle_density"
+    }
+  ],
+  "R7_light_red": [
+    {
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "legality_rule": "Signal-state changes must stay within a traffic-control intervention family.",
+      "reason": "Flip the traffic light to test whether the explanation tracks signal-state changes.",
+      "target_value": "green",
+      "variable_name": "traffic_light_state"
+    }
+  ],
+  "R7b_light_yellow": [
+    {
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "legality_rule": "Signal-state changes must stay within a traffic-control intervention family.",
+      "reason": "Flip the traffic light to test whether the explanation tracks signal-state changes.",
+      "target_value": "green",
+      "variable_name": "traffic_light_state"
+    }
+  ],
+  "R8_sign_stop": [
+    {
+      "coupled_updates": {
+        "ego_action": "go"
+      },
+      "legality_rule": "Traffic-sign interventions must stay within a traffic-control intervention family.",
+      "reason": "Remove the ego-controlling STOP sign to test whether the advice tracks sign-state changes.",
+      "target_value": "none",
+      "variable_name": "traffic_sign_state"
+    }
+  ],
+  "R9_only_no_hazard": [
+    {
+      "coupled_updates": {
+        "ego_action": "yield"
+      },
+      "legality_rule": "Added traffic must remain in-distribution for the benchmark split.",
+      "reason": "Inject denser traffic as a fallback stress test for counterfactual sensitivity.",
+      "target_value": "high",
+      "variable_name": "vehicle_density"
+    }
+  ]
+}

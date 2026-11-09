@@ -1,0 +1,107 @@
+{
+  "schema": "cardle_case_v1",
+  "record_id": "antiprior::gold_bidirectional::remove_constraint::go::adjacent_lane_blocked::scene-0165:800e57a347b144cdaa5367ae87953e06::bd_remove_adjacent_lane_blocked",
+  "sample_id": "scene-0165:800e57a347b144cdaa5367ae87953e06",
+  "scene_name": "scene-0165",
+  "condition_id": "A_B3_antiprior_role_graph",
+  "is_masked": false,
+  "front_images": {
+    "resolve_by_sample_token": "800e57a347b144cdaa5367ae87953e06",
+    "cameras": [
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT",
+      "CAM_FRONT_RIGHT"
+    ],
+    "note": "Frames are NOT shipped; resolve against a local nuScenes installation by sample token."
+  },
+  "factual_action": "yield",
+  "semantic_factual_action": "yield",
+  "masked_state": {
+    "adjacent_lane_blocked": true,
+    "ego_action": "yield",
+    "front_obstacle_presence": false,
+    "pedestrian_crossing_status": "none",
+    "pedestrian_presence": true,
+    "scene_location": "boston-seaport",
+    "traffic_light_state": "none",
+    "traffic_sign_state": "construction",
+    "two_wheeler_presence": false,
+    "vehicle_density": "low"
+  },
+  "semantic_state": {
+    "adjacent_lane_blocked": true,
+    "ego_action": "yield",
+    "front_obstacle_presence": false,
+    "pedestrian_crossing_status": "none",
+    "pedestrian_presence": true,
+    "scene_location": "boston-seaport",
+    "traffic_light_state": "none",
+    "traffic_sign_state": "construction",
+    "two_wheeler_presence": false,
+    "vehicle_density": "low"
+  },
+  "roles": {
+    "primary_factors": [
+      "adjacent_lane_blocked"
+    ],
+    "contextual_factors": [
+      "scene_location",
+      "pedestrian_presence",
+      "traffic_sign_state"
+    ]
+  },
+  "intervention": {
+    "variable": "adjacent_lane_blocked",
+    "semantic_variable": "adjacent_lane_blocked",
+    "source_value": true,
+    "target_value": false,
+    "coupled_updates": {
+      "ego_action": "go"
+    },
+    "id": "bd_remove_adjacent_lane_blocked"
+  },
+  "expected": {
+    "cf_action": "stop",
+    "semantic_cf_action": "stop",
+    "effect": "must_change",
+    "changed_factors": [
+      "adjacent_lane_blocked",
+      "ego_action"
+    ],
+    "preserved_factors": [
+      "front_obstacle_presence",
+      "pedestrian_crossing_status",
+      "pedestrian_presence",
+      "scene_location",
+      "traffic_light_state",
+      "traffic_sign_state",
+      "two_wheeler_presence",
+      "vehicle_density"
+    ],
+    "graph_gate": "can_change"
+  },
+  "model_outputs": {
+    "qwen3vl_8b": {
+      "pred_cf_action": "go",
+      "semantic_pred_cf_action": "go",
+      "pred_effect": "must_change",
+      "changed_factors": [
+        "adjacent_lane_blocked",
+        "ego_action"
+      ],
+      "used_graph_gate": "can_change",
+      "rationale": "Intervention sets adjacent_lane_blocked to false, which removes the yield condition. Since the gate allows action change and no other stop/yield condition is active, ego_action becomes go.",
+      "parse_error": false
+    }
+  },
+  "audit": {
+    "qwen3vl_8b": {
+      "available": true,
+      "parse_error": false,
+      "action_correct": false,
+      "effect_correct": true,
+      "factors_correct": true,
+      "overall_correct": false
+    }
+  }
+}

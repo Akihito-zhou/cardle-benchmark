@@ -1,0 +1,356 @@
+\documentclass[10pt]{article}
+
+\usepackage[letterpaper,margin=0.62in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\cardle}{\textsc{Cardle}}
+\newcommand{\sourcepath}[1]{\par\vspace{2pt}{\footnotesize\textit{Frozen source:} \path{#1}}}
+\renewcommand{\tablename}{Table}
+\renewcommand{\thetable}{S\arabic{table}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+
+\title{Supplementary Results for \cardle}
+\author{Bin Zhou, Tsunenori Mine, and Yutaka Arakawa}
+\date{}
+
+\begin{document}
+\maketitle
+
+This file gives detailed results that support the main paper. It does not add a new claim; the last section lists development runs that the main paper does not report. The main paper keeps the headline evidence needed for RQ1--RQ6. Here, Table S1 gives setup checks, Tables S2--S5 expand Exp1 and Exp2, Tables S6--S7 expand Exp3 and its human check, and Table S8 gives all text-domain results. All values come from frozen files in the same public release. Internal condition names are translated to the paper terms below.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Paper term & Internal name \\
+\midrule
+no package & \texttt{M\_B2a} \\
+rules only & \texttt{M\_B2b} \\
+correct package & \texttt{M\_B3} \\
+changed package & \texttt{M\_B6} \\
+package gain & \texttt{graph\_necessity\_gap} / \texttt{supplied\_structure\_gain} \\
+Core-500 / Scale-1000 & \texttt{gold500} / \texttt{silver1000} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Setup checks}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Check & $n$ & Agreement & Cohen's $\kappa$ & Krippendorff's $\alpha$ \\
+\midrule
+Action & 100 & 0.840 & 0.730 & 0.731 \\
+Primary-factor set & 100 & 0.740 & 0.617 & 0.617 \\
+\midrule
+\multicolumn{5}{@{}l}{Core-312 prompt audit: 312 records; 0 leakage, consistency, or rule-program mismatches.} \\
+\multicolumn{5}{@{}l}{Core-312 output handling: 145 affected outputs; maximum 32/312 in one model--prompt cell.} \\
+\bottomrule
+\end{tabular}
+\caption{Human agreement, prompt-audit, and output-handling checks used in the main paper. The prompt audit checks familiar-word leakage, cross-condition consistency, and agreement with the fixed rule program. Affected outputs end before the requested output field; the action is recovered only when its token still appears exactly. The verifier recomputes all counts from the frozen files.}
+\label{tab:s1}
+\sourcepath{artifacts/annotation_review/formal_v2_trainval/gold500_agreement_human_human_overlap100.csv}
+\sourcepath{artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_masked_track_v2_20260610/masking_audit.json}
+\sourcepath{artifacts/results/formal_v2_trainval/current/02_exp02/tables/exp02_format_repair_*.json}
+\end{table}
+
+\section*{Exp1 and Exp2 details}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Set & Arm & Errors & Recovered & Rate & 95\% CI & Net acc. & $p$ vs. random \\
+\midrule
+Core-500 & Targeted & 167 & 31 & 0.1856 & [0.1340, 0.2514] & 0.7280 & 0.0195 \\
+         & Random   & 167 & 15 & 0.0898 & [0.0552, 0.1429] & 0.6960 & -- \\
+         & Full     & 167 & 83 & 0.4970 & [0.4221, 0.5720] & 0.8320 & -- \\
+Scale-1000 & Targeted & 99 & 15 & 0.1515 & [0.0940, 0.2350] & 0.9160 & 0.0023 \\
+           & Random   & 99 & 2  & 0.0202 & [0.0056, 0.0707] & 0.9030 & -- \\
+           & Full     & 99 & 27 & 0.2727 & [0.1947, 0.3677] & 0.9280 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Diagnosis-guided repair. The interval is the Wilson interval for the recovery rate. The last column is the exact paired McNemar test. Targeted and random arms ask about one field; the full arm re-asks all eight fields in one prompt.}
+\label{tab:s2}
+\sourcepath{artifacts/results/formal_v2_trainval/current/01_exp01/tables/exp01_repair_experiment_*_arms.csv}
+\sourcepath{artifacts/results/formal_v2_trainval/current/01_exp01/tables/exp01_repair_experiment_*_comparisons.csv}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Model & No & Correct & $\Delta_{\rm gain}^{m}$ & Record 95\% CI & Exact $p$ & Scene 95\% CI & Scene $p$ \\
+\midrule
+Qwen3-VL-8B & 0.3626 & 0.9504 & 0.5878 & [0.5267, 0.6489] & $<0.001$ & [0.5049, 0.6743] & $<0.001$ \\
+VARCO-14B & 0.3626 & 0.9046 & 0.5420 & [0.4809, 0.5992] & $<0.001$ & [0.4500, 0.6349] & $<0.001$ \\
+InternVL3.5-8B & 0.3588 & 0.6336 & 0.2748 & [0.1718, 0.3740] & $<0.001$ & [0.1163, 0.4420] & $0.001$ \\
+\bottomrule
+\end{tabular}
+\caption{Exp2 repeat on Scale-262. Record intervals use a paired bootstrap; Exact $p$ is McNemar's test. The scene columns report the clustered interval and sign-flip test used in the main paper. Values below $0.0005$ are printed as $<0.001$.}
+\label{tab:s3}
+\sourcepath{artifacts/results/formal_v2_trainval/current/02_exp02/tables/exp02_silver_mtrack_deltas.csv}
+\sourcepath{artifacts/results/formal_v2_trainval/current/02_exp02/tables/exp02_cluster_sensitivity.csv}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Familiar wording} & \multicolumn{2}{c}{Step by step} & \multicolumn{2}{c}{Four examples} & \multicolumn{2}{c}{Package vs. examples} \\
+Model & Gain & BH $q$ & Gain & BH $q$ & Gain & BH $q$ & Gain & BH $q$ \\
+\midrule
+Gemma-3-12B & 0.4744 & $<.001$ & 0.1154 & .0054 & 0.2115 & $<.001$ & 0.0256 & .5343 \\
+InternVL3.5-2B & 0.0096 & .8761 & 0.0000 & 1.0000 & 0.1731 & $<.001$ & -0.0417 & .3813 \\
+InternVL3.5-8B & 0.1795 & $<.001$ & -0.0545 & .0182 & 0.2372 & $<.001$ & 0.0833 & .0512 \\
+LLaVA-OV-7B & 0.3045 & $<.001$ & -0.0609 & .0171 & 0.4038 & $<.001$ & -0.4199 & $<.001$ \\
+Qwen3-VL-2B & 0.1603 & $<.001$ & -0.0224 & .6013 & 0.1987 & $<.001$ & -0.1699 & $<.001$ \\
+Qwen3-VL-32B & 0.2821 & $<.001$ & 0.0000 & 1.0000 & 0.2885 & $<.001$ & 0.1442 & $<.001$ \\
+Qwen3-VL-8B & 0.2404 & $<.001$ & -0.0032 & 1.0000 & 0.1763 & $<.001$ & 0.3173 & $<.001$ \\
+VARCO-14B & 0.3045 & $<.001$ & -0.0032 & 1.0000 & 0.2628 & $<.001$ & 0.2276 & $<.001$ \\
+\bottomrule
+\end{tabular}
+\caption{RQ3 prompt controls on Core-312. Familiar wording and step-by-step gains use the masked no-package prompt as baseline. Four examples use the step-by-step prompt as baseline. The final pair compares the correct package with examples plus the instruction. BH $q$ is the Benjamini--Hochberg corrected value. DriveLMM-o1 changes from 0.3301 to 0.3397 with the correct package; Qwen3-VL-32B and Qwen3-VL-8B gain 0.4327 and 0.4904.}
+\label{tab:s4}
+\sourcepath{artifacts/results/formal_v2_trainval/current/02_exp02/tables/exp02_disentangle_track_decomposition.csv}
+\sourcepath{artifacts/results/formal_v2_trainval/current/02_exp02/tables/exp02_unified_significance.csv}
+\sourcepath{artifacts/results/formal_v2_trainval/current/02_exp02/tables/exp02_binding_integrity_panel.csv}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Gate outcomes on qualified records} & \multicolumn{2}{c}{Role-pair accuracy} & 240 records \\
+Model & $n$ & Follow changed & Keep earlier & Other & Familiar & Masked & Both \\
+\midrule
+Qwen3-VL-32B & 137 & 1.0000 & 0.0000 & 0.0000 & 0.8462 & 0.5962 & 0.8208 \\
+Qwen3-VL-8B & 162 & 0.9506 & 0.0494 & 0.0000 & 0.4712 & 0.5833 & 0.8875 \\
+VARCO-14B & 156 & 0.8141 & 0.1859 & 0.0000 & 0.8301 & 0.3526 & 0.7750 \\
+Gemma-3-12B & 105 & 0.7143 & 0.2857 & 0.0000 & 0.4295 & 0.2949 & 0.4167 \\
+InternVL3.5-8B & 153 & 0.0654 & 0.9216 & 0.0131 & 0.1955 & 0.1186 & 0.0417 \\
+InternVL3.5-2B & 96 & 0.3646 & 0.5521 & 0.0833 & 0.0000 & 0.0673 & 0.1542 \\
+Qwen3-VL-2B & 95 & 0.0105 & 0.8947 & 0.0947 & 0.0000 & 0.0256 & 0.0083 \\
+LLaVA-OV-7B & 0 & -- & -- & -- & 0.0128 & 0.0449 & 0.0000 \\
+DriveLMM-o1 & 62 & 0.0806 & 0.9032 & 0.0161 & -- & 0.2179 & 0.0333 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Hosted models on the full 180 action-changing records}} \\
+GPT-5.4 & 180 & 1.0000 & 0.0000 & 0.0000 & -- & -- & 1.0000 \\
+Claude Sonnet 4.6 & 180 & 1.0000 & 0.0000 & 0.0000 & -- & -- & 1.0000 \\
+Gemini 3.1 Pro & 180 & 1.0000 & 0.0000 & 0.0000 & -- & -- & 1.0000 \\
+\bottomrule
+\end{tabular}
+\caption{Gate and role checks. The first panel conditions on records answered correctly with the correct package and requiring an action change. The hosted panel uses the full 180 action-changing records. Package gain correlates with the full-set rate at $0.81$ for the eight open-weight general models and $0.87$ after adding hosted models. Role accuracy requires both answers in a same-scene pair to be correct. Both scores every model on the same 240 records whose two targets differ: the correct-package answer must match the original target and the changed-package answer the changed package's own target. The other 72 records keep the same target under both packages; full-set values are in the source file. Wilson intervals are in the frozen role-pair files.}
+\label{tab:s5}
+\sourcepath{supplementary/source_data/exp02_directed_transitions.csv}
+\sourcepath{supplementary/source_data/exp02_gate_full_set.csv}
+\sourcepath{artifacts/results/exp02_corrupt_following/current/tables/exp02_corrupt_following.csv}
+\sourcepath{artifacts/results/formal_v2_trainval/current/02_exp02/tables/exp02_hard_v2_track_pair_consistency.csv}
+\sourcepath{artifacts/results/formal_v2_trainval/current/02_exp02/tables/exp02_masked_track_pair_consistency.csv}
+\end{table}
+
+\section*{Exp3 and human-check details}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model & Condition & Action agreement & Primary factor F1 & Path coverage & Contradiction \\
+\midrule
+InternVL3.5-8B & C0 & 0.695 & 0.391 & 0.707 & 0.305 \\
+ & C1 & 0.718 & 0.988 & 0.840 & 0.294 \\
+ & C2 & 0.998 & 0.999 & 0.844 & 0.014 \\
+ & C3 & 1.000 & 0.998 & 0.840 & 0.000 \\
+\addlinespace
+Qwen3-VL-8B & C0 & 0.680 & 0.437 & 0.755 & 0.320 \\
+ & C1 & 0.714 & 0.994 & 0.867 & 0.286 \\
+ & C2 & 1.000 & 0.998 & 0.836 & 0.000 \\
+ & C3 & 1.000 & 0.997 & 0.844 & 0.000 \\
+\addlinespace
+VARCO-14B & C0 & 0.663 & 0.372 & 0.652 & 0.337 \\
+ & C1 & 0.862 & 0.955 & 0.735 & 0.138 \\
+ & C2 & 1.000 & 0.759 & 0.824 & 0.000 \\
+ & C3 & 1.000 & 0.771 & 0.841 & 0.000 \\
+\addlinespace
+Qwen3-VL-2B & C0 & 0.463 & 0.321 & 0.755 & 0.489 \\
+ & C1 & 0.509 & 0.488 & 0.843 & 0.485 \\
+ & C2 & 0.909 & 0.674 & 0.775 & 0.091 \\
+ & C3 & 0.974 & 0.577 & 0.827 & 0.022 \\
+\midrule
+\multicolumn{2}{@{}l}{Wrong graph, InternVL3.5-8B} & 0.9845 & \multicolumn{2}{c}{95\% CI [0.9708, 0.9918]} & 0.0086$^{a}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exp3 scores on 581 scene-and-change pairs. C0 and C1 omit the graph; C2 and C3 include it. In the wrong-graph row, action agreement is scored against the supplied wrong graph. $^{a}$The last cell is agreement with the original reviewed action, not contradiction.}
+\label{tab:s6}
+\sourcepath{artifacts/results/formal_v2_trainval/current/03_exp03/tables/exp03_multimodel_advice.csv}
+\sourcepath{artifacts/results/formal_v2_trainval/current/03_exp03/tables/exp03_c5_corrupted_graph.csv}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Human criterion & C0 & C1 & C2 & C3 & Weighted $\kappa$ \\
+\midrule
+Correctness & 1.46 & 1.54 & 2.00 & 2.00 & 0.892 \\
+Usefulness & 1.57 & 1.66 & 1.99 & 1.96 & 0.821 \\
+Graph agreement & 1.60 & 1.69 & 1.99 & 1.95 & 0.696 \\
+\midrule
+\multicolumn{5}{@{}l}{Automatic action agreement vs. human correctness, point-biserial $r$} & 0.865 \\
+\multicolumn{5}{@{}l}{Automatic contradiction vs. human graph agreement, point-biserial $r$} & -0.6495 \\
+\multicolumn{5}{@{}l}{Automatic path coverage vs. human graph agreement, Spearman $\rho_s$} & -0.1021 \\
+\bottomrule
+\end{tabular}
+\caption{Human check on 200 responses from 50 selected InternVL3.5-8B records, with 50 responses per condition. Each of two annotators provides 200 ratings. The 50 records contain 17 go, 17 stop, and 16 yield actions and span all seven scene types and all seven change variables in the selected pool; C3 includes both successful and failure cases. Weighted $\kappa$ is quadratic weighted.}
+\label{tab:s7}
+\sourcepath{artifacts/results/formal_v2_trainval/current/04_exp04/tables/exp04_exp03_human_alignment_50x4.json}
+\end{table}
+
+\section*{Text-domain portability}
+
+\begin{longtable}{@{}llrrrrr@{}}
+\caption{All 21 text-domain package-gain tests. No and Correct are action accuracies without a package and with the correct package. $p$ is the exact paired McNemar value; 20 tests remain significant after Bonferroni correction.}\label{tab:s8}\\
+\toprule
+Domain & Model & No & Correct & $\Delta_{\rm gain}^{m}$ & Exact $p$ & Bonferroni \\
+\midrule
+\endfirsthead
+\toprule
+Domain & Model & No & Correct & $\Delta_{\rm gain}^{m}$ & Exact $p$ & Bonferroni \\
+\midrule
+\endhead
+MetaQA & Qwen3-VL-8B & .224 & .864 & .640 & $<.001$ & yes \\
+ & VARCO-14B & .228 & .920 & .692 & $<.001$ & yes \\
+ & Gemma-3-12B & .216 & .828 & .612 & $<.001$ & yes \\
+ & InternVL3.5-8B & .236 & .596 & .360 & $<.001$ & yes \\
+ & GPT-5.4 & .220 & 1.000 & .780 & $<.001$ & yes \\
+ & Claude Sonnet 4.6 & .204 & 1.000 & .796 & $<.001$ & yes \\
+ & Gemini 3.1 Pro & .256 & 1.000 & .744 & $<.001$ & yes \\
+\addlinespace
+ProofWriter & Qwen3-VL-8B & .308 & .500 & .192 & $<.001$ & yes \\
+ & VARCO-14B & .244 & .420 & .176 & $<.001$ & yes \\
+ & Gemma-3-12B & .284 & .680 & .396 & $<.001$ & yes \\
+ & InternVL3.5-8B & .280 & .228 & -.052 & .182077 & no \\
+ & GPT-5.4 & .216 & 1.000 & .784 & $<.001$ & yes \\
+ & Claude Sonnet 4.6 & .348 & .932 & .584 & $<.001$ & yes \\
+ & Gemini 3.1 Pro & .236 & .836 & .600 & $<.001$ & yes \\
+\addlinespace
+CLUTRR & Qwen3-VL-8B & .032 & .780 & .748 & $<.001$ & yes \\
+ & VARCO-14B & .328 & .708 & .380 & $<.001$ & yes \\
+ & Gemma-3-12B & .224 & .584 & .360 & $<.001$ & yes \\
+ & InternVL3.5-8B & .252 & .708 & .456 & $<.001$ & yes \\
+ & GPT-5.4 & .020 & .964 & .944 & $<.001$ & yes \\
+ & Claude Sonnet 4.6 & .252 & .952 & .700 & $<.001$ & yes \\
+ & Gemini 3.1 Pro & .228 & .992 & .764 & $<.001$ & yes \\
+\bottomrule
+\end{longtable}
+
+Hosted responses without a recoverable answer were re-requested with a 4096-token limit; answers still without a valid option count as wrong. The strongest fixed answer-position baselines are 0.272 for MetaQA, 0.304 for ProofWriter, and 0.280 for CLUTRR. Three no-package scores exceed these baselines: Qwen3-VL-8B and Claude Sonnet 4.6 on ProofWriter, and VARCO-14B on CLUTRR. Exact paired tests against the corresponding position baseline give $p=1.0000$, $p=0.2284$, and $p=0.2986$. Thus none differs significantly from its baseline.
+
+\sourcepath{artifacts/results/portability_summary/current/tables/portability_summary.csv}
+\sourcepath{supplementary/source_data/exp05_floor_diagnostic.csv}
+\sourcepath{supplementary/source_data/exp05_baseline_tests.csv}
+
+\section*{Component controls}
+
+These controls change only how the package or advice view is written. They run on open-weight models only. Each control is compared with a rerun of its source condition from the same job (M-B3, M-B6, C2), so small differences from the frozen values in Table 2 and Table~S6 are rerun drift. Boolean-masked no-package and correct-package conditions were run in the same job. Edge-only conditions give no role list or gate: each variable points to an anonymous node that continues to the action only if the variable is action-relevant; the changed condition redirects that one edge.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Action accuracy, $n=312$} & \multicolumn{3}{c}{Follow on 180 action-changing records} \\
+Model & Correct package & Flat lines & Edge-only & Changed package & Flat lines & Edge-only \\
+\midrule
+Qwen3-VL-8B & 0.913 & 0.843$^{*}$ & 0.686$^{*}$ & 0.944 & 0.783$^{*}$ & 0.061$^{*}$ \\
+VARCO-14B & 0.920 & 0.859$^{*}$ & 0.692$^{*}$ & 0.833 & 0.600$^{*}$ & 0.072$^{*}$ \\
+Qwen3-VL-32B & 0.856 & 0.798$^{*}$ & 0.676$^{*}$ & 1.000 & 0.978 & 0.106$^{*}$ \\
+Gemma-3-12B & 0.651 & 0.625 & 0.481$^{*}$ & 0.744 & 0.839$^{*}$ & 0.328$^{*}$ \\
+InternVL3.5-8B & 0.699 & 0.673 & 0.673 & 0.144 & 0.206$^{*}$ & 0.117 \\
+InternVL3.5-2B & 0.561 & 0.551 & 0.455$^{*}$ & 0.478 & 0.278$^{*}$ & 0.328$^{*}$ \\
+Qwen3-VL-2B & 0.391 & 0.426 & 0.346 & 0.161 & 0.278$^{*}$ & 0.289$^{*}$ \\
+LLaVA-OV-7B & 0.061 & 0.013$^{*}$ & 0.000$^{*}$ & 0.150 & 0.022$^{*}$ & 0.000$^{*}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{Boolean state values also masked}} \\
+Model & No package & Correct package & Package gain & Change vs.\ literal Boolean \\
+\midrule
+Qwen3-VL-8B & 0.429 & 0.878 & +0.449$^{*}$ & -0.035$^{*}$ \\
+VARCO-14B & 0.423 & 0.865 & +0.442$^{*}$ & -0.054$^{*}$ \\
+Qwen3-VL-32B & 0.423 & 0.817 & +0.394$^{*}$ & -0.038$^{*}$ \\
+Gemma-3-12B & 0.343 & 0.638 & +0.295$^{*}$ & -0.013 \\
+InternVL3.5-8B & 0.413 & 0.631 & +0.218$^{*}$ & -0.067$^{*}$ \\
+InternVL3.5-2B & 0.423 & 0.484 & +0.061 & -0.077$^{*}$ \\
+Qwen3-VL-2B & 0.317 & 0.349 & +0.032 & -0.042$^{*}$ \\
+LLaVA-OV-7B & 0.189 & 0.067 & -0.122$^{*}$ & +0.006 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textit{Exp3: edges removed from the C2 advice view, 581 pairs}} \\
+Model & Agr, C2 & Agr, no edges & Contra, C2 & Contra, no edges & PathCov, C2 & PathCov, no edges \\
+\midrule
+InternVL3.5-8B & 0.998 & 0.993 & 0.010 & 0.062$^{*}$ & 0.844 & 0.759$^{*}$ \\
+Qwen3-VL-8B & 1.000 & 1.000 & 0.000 & 0.002 & 0.836 & 0.850$^{*}$ \\
+VARCO-14B & 1.000 & 1.000 & 0.000 & 0.000 & 0.827 & 0.803$^{*}$ \\
+Qwen3-VL-2B & 0.938 & 0.976$^{*}$ & 0.067 & 0.162$^{*}$ & 0.799 & 0.919$^{*}$ \\
+\bottomrule
+\end{tabular}
+\caption{Component controls. $^{*}$ marks a scene-level sign-flip $p<0.05$ against the comparison condition, unadjusted: the correct-package rerun for Flat lines and Edge-only, the changed-package rerun for Follow, the no-package condition for Package gain, the literal-Boolean correct-package rerun for the last column, and C2 for Exp3. Follow is the share of records whose parsed action equals the changed target. Gains can differ by $0.001$ from rounded columns.}
+\label{tab:s9}
+\sourcepath{artifacts/results/formal_v2_trainval/current/05_component_controls/tables/component_control_scene_level.csv}
+\end{table}
+
+\section*{Method details moved from the main text}
+
+\textbf{Exp1 action derivation.} For predicted states, Exp1 uses a coarser boundary policy than the six rules: red or yellow lights and stop signs give \texttt{stop}; crossing, waiting, or unclear pedestrians, front obstacles, adjacent-lane blockage, slow or construction signs, and high density give \texttt{yield}; otherwise \texttt{go}. If the model also outputs a constraint level, that level sets the action; this differs from the variable-derived action on at most 4 of 500 records.
+
+\textbf{Reviewed roles.} The reviewer's factor set equals the rule-derived marks on 215 of the 312 Core records, and on 91 the reviewer kept only some of the factors whose rules fire.
+
+\textbf{Reviewed and changed targets.} In the 72 synthesized action-keeping records, $y_i^-=y_i^+$: in 50 the changed package marks the changed entry \textsf{affects} but another \textsf{affects} rule still fires, and in the other 22 the correct package marks it \textsf{affects} under the same condition while the changed package closes the gate. The protocol's phrase ``graph-action-relevant intervened variables'' also admits a reading in which only the changed entry counts; it changes the correct-package answer on 22 of these records, and all correct-package errors of GPT-5.4 (7) and Claude Sonnet 4.6 (5) follow that reading. For the 23 records whose reviewed action differs from the rule-derived action, $y_i^+$ (\texttt{go}) also follows from the rules, and $y_i^-$ keeps the stated reviewed action.
+
+\textbf{Targeted repair.} On Scale-1000, all 15 targeted recoveries come from the rule branch. On Core-500, asking again raises $\mathrm{Act}_m$ from $0.666$ to $0.728$.
+
+\textbf{Generation settings.} Each task is written once and converted to each model's format. Exp2 general open-weight runs generate at most 768 new tokens, and hosted Exp2 runs at most 2048 tokens. We save the returned identifiers (\texttt{gpt-5.4-2026-03-05}, \texttt{claude-sonnet-4-6}, \texttt{gemini-3.1-pro-preview}, 2 July 2026) and all raw outputs.
+
+\section*{Development history and unreported runs}
+
+\textbf{Earlier Exp2 record pools.} Two earlier record pools built from Core-500 (424 and 200 records) had \texttt{go} as the required action on every record, so always answering \texttt{go} scored 1.0. Models were run on those pools before we built Core-312 from the same Core-500 data, adding changes in both directions (180 records) and action-keeping changes on \texttt{stop} and \texttt{yield} scenes. Core-312 is therefore not the first design tried on these data.
+
+\textbf{Exp3 prompt revisions.} We revised the advice prompts on 30 records of the advice set before the final full run, and those records remain in the 581. For InternVL3.5-8B, a full run with an earlier prompt gave action agreement 0.666 (C0) and 0.945 (C2); the reported prompt gives 0.695 and 0.998.
+
+\textbf{CLUTRR prompt revision.} A 30-record calibration with Qwen3-VL-8B gave correct-package accuracy 0.200. We then added a step-by-step instruction to every CLUTRR condition, and the same 30 records gave 0.767. The instruction is the only difference between the two prompt versions, and those 30 records remain in the 250. ProofWriter prompts also carry a step-by-step instruction; MetaQA and the driving prompts do not. CLUTRR masks person names but keeps the kinship words.
+
+\textbf{Auxiliary rare-case set, not reported in the main paper.} We also ran an auxiliary set of 416 records labeled by GPT-5.4-mini without human review (231 \texttt{yield}, 115 \texttt{stop}, 70 \texttt{go}). Layered-graph action accuracy in Exp1 was 0.401 for Qwen3-VL-2B, 0.548 for InternVL3.5-2B, and 0.423 for InternVL3.5-8B, below the Core-500 values in the main paper. Exp2 ran on 147 records from this set under an earlier unmasked design only. Its labels and model outputs are not in the release; only a sample-ID list and parse-summary files are.
+
+\textbf{Abandoned model.} Qwen3-VL-32B-Thinking was run on the no-package prompts of Core-312, in unmasked and masked form. None of its 312 outputs in either run contained a parseable JSON object, so we did not continue with it. Qwen3-VL-32B in the main paper is the separate \texttt{Qwen3-VL-32B-Instruct} model.
+
+\section*{Verification}
+
+Run \texttt{python tools/verify\_supplementary.py} from the repository root. The script reads the frozen files listed below each table and checks the displayed values, table labels, counts, and paired baseline tests. It does not run model inference.
+
+\end{document}

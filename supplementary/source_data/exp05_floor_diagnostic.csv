@@ -1,0 +1,4 @@
+domain,n,max_position_policy,position_1,position_2,position_3,position_4,max_token_policy,notes
+MetaQA,250,0.272,68,66,54,62,0.132,realized no-graph trivial-policy ceiling from candidate positions
+ProofWriter,250,0.304,64,51,59,76,0.304,realized no-graph trivial-policy ceiling from candidate positions
+CLUTRR,250,0.280,64,70,55,61,0.280,realized no-graph trivial-policy ceiling from candidate positions

@@ -1,0 +1,327 @@
+{
+  "domains": [
+    "Driving",
+    "MetaQA",
+    "ProofWriter",
+    "CLUTRR"
+  ],
+  "models": [
+    "Qwen3-VL-8B",
+    "VARCO-14B",
+    "Gemma-3-12B",
+    "InternVL3.5-8B",
+    "GPT-5.4",
+    "Claude-Sonnet-4.6",
+    "Gemini-3.1-Pro"
+  ],
+  "records": [
+    {
+      "domain": "Driving",
+      "model": "Qwen3-VL-8B",
+      "M_B2a": 0.426,
+      "M_B3": 0.917,
+      "M_B6": 0.211,
+      "gap": 0.49,
+      "mcnemar_p": 0.0,
+      "n": 312,
+      "sig": "***"
+    },
+    {
+      "domain": "Driving",
+      "model": "VARCO-14B",
+      "M_B2a": 0.429,
+      "M_B3": 0.917,
+      "M_B6": 0.301,
+      "gap": 0.487,
+      "mcnemar_p": 0.0,
+      "n": 312,
+      "sig": "***"
+    },
+    {
+      "domain": "Driving",
+      "model": "Gemma-3-12B",
+      "M_B2a": 0.308,
+      "M_B3": 0.66,
+      "M_B6": 0.26,
+      "gap": 0.353,
+      "mcnemar_p": 0.0,
+      "n": 312,
+      "sig": "***"
+    },
+    {
+      "domain": "Driving",
+      "model": "InternVL3.5-8B",
+      "M_B2a": 0.429,
+      "M_B3": 0.696,
+      "M_B6": 0.638,
+      "gap": 0.266,
+      "mcnemar_p": 0.0,
+      "n": 312,
+      "sig": "***"
+    },
+    {
+      "domain": "Driving",
+      "model": "GPT-5.4",
+      "M_B2a": 0.423,
+      "M_B3": 0.978,
+      "M_B6": 0.147,
+      "gap": 0.554,
+      "mcnemar_p": 0.0,
+      "n": 312,
+      "sig": "***"
+    },
+    {
+      "domain": "Driving",
+      "model": "Claude-Sonnet-4.6",
+      "M_B2a": 0.423,
+      "M_B3": 0.984,
+      "M_B6": 0.154,
+      "gap": 0.561,
+      "mcnemar_p": 0.0,
+      "n": 312,
+      "sig": "***"
+    },
+    {
+      "domain": "Driving",
+      "model": "Gemini-3.1-Pro",
+      "M_B2a": 0.423,
+      "M_B3": 1.0,
+      "M_B6": 0.196,
+      "gap": 0.577,
+      "mcnemar_p": 0.0,
+      "n": 312,
+      "sig": "***"
+    },
+    {
+      "domain": "MetaQA",
+      "model": "Qwen3-VL-8B",
+      "M_B2a": 0.224,
+      "M_B3": 0.864,
+      "M_B6": 0.28,
+      "gap": 0.64,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "MetaQA",
+      "model": "VARCO-14B",
+      "M_B2a": 0.228,
+      "M_B3": 0.92,
+      "M_B6": 0.148,
+      "gap": 0.692,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "MetaQA",
+      "model": "Gemma-3-12B",
+      "M_B2a": 0.216,
+      "M_B3": 0.828,
+      "M_B6": 0.256,
+      "gap": 0.612,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "MetaQA",
+      "model": "InternVL3.5-8B",
+      "M_B2a": 0.236,
+      "M_B3": 0.596,
+      "M_B6": 0.312,
+      "gap": 0.36,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "MetaQA",
+      "model": "GPT-5.4",
+      "M_B2a": 0.22,
+      "M_B3": 1.0,
+      "M_B6": 0.212,
+      "gap": 0.78,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "MetaQA",
+      "model": "Claude-Sonnet-4.6",
+      "M_B2a": 0.204,
+      "M_B3": 1.0,
+      "M_B6": 0.276,
+      "gap": 0.796,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "MetaQA",
+      "model": "Gemini-3.1-Pro",
+      "M_B2a": 0.256,
+      "M_B3": 1.0,
+      "M_B6": 0.084,
+      "gap": 0.744,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "ProofWriter",
+      "model": "Qwen3-VL-8B",
+      "M_B2a": 0.308,
+      "M_B3": 0.5,
+      "M_B6": 0.176,
+      "gap": 0.192,
+      "mcnemar_p": 2.7e-05,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "ProofWriter",
+      "model": "VARCO-14B",
+      "M_B2a": 0.244,
+      "M_B3": 0.42,
+      "M_B6": 0.208,
+      "gap": 0.176,
+      "mcnemar_p": 5.4e-05,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "ProofWriter",
+      "model": "Gemma-3-12B",
+      "M_B2a": 0.284,
+      "M_B3": 0.68,
+      "M_B6": 0.288,
+      "gap": 0.396,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "ProofWriter",
+      "model": "InternVL3.5-8B",
+      "M_B2a": 0.28,
+      "M_B3": 0.228,
+      "M_B6": 0.2,
+      "gap": -0.052,
+      "mcnemar_p": 0.182077,
+      "n": 250,
+      "sig": "n.s."
+    },
+    {
+      "domain": "ProofWriter",
+      "model": "GPT-5.4",
+      "M_B2a": 0.216,
+      "M_B3": 1.0,
+      "M_B6": 0.124,
+      "gap": 0.784,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "ProofWriter",
+      "model": "Claude-Sonnet-4.6",
+      "M_B2a": 0.348,
+      "M_B3": 0.932,
+      "M_B6": 0.308,
+      "gap": 0.584,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "ProofWriter",
+      "model": "Gemini-3.1-Pro",
+      "M_B2a": 0.236,
+      "M_B3": 0.836,
+      "M_B6": 0.444,
+      "gap": 0.6,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "CLUTRR",
+      "model": "Qwen3-VL-8B",
+      "M_B2a": 0.032,
+      "M_B3": 0.78,
+      "M_B6": 0.076,
+      "gap": 0.748,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "CLUTRR",
+      "model": "VARCO-14B",
+      "M_B2a": 0.328,
+      "M_B3": 0.708,
+      "M_B6": 0.136,
+      "gap": 0.38,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "CLUTRR",
+      "model": "Gemma-3-12B",
+      "M_B2a": 0.224,
+      "M_B3": 0.584,
+      "M_B6": 0.22,
+      "gap": 0.36,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "CLUTRR",
+      "model": "InternVL3.5-8B",
+      "M_B2a": 0.252,
+      "M_B3": 0.708,
+      "M_B6": 0.26,
+      "gap": 0.456,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "CLUTRR",
+      "model": "GPT-5.4",
+      "M_B2a": 0.02,
+      "M_B3": 0.964,
+      "M_B6": 0.184,
+      "gap": 0.944,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "CLUTRR",
+      "model": "Claude-Sonnet-4.6",
+      "M_B2a": 0.252,
+      "M_B3": 0.952,
+      "M_B6": 0.18,
+      "gap": 0.7,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    },
+    {
+      "domain": "CLUTRR",
+      "model": "Gemini-3.1-Pro",
+      "M_B2a": 0.228,
+      "M_B3": 0.992,
+      "M_B6": 0.18,
+      "gap": 0.764,
+      "mcnemar_p": 0.0,
+      "n": 250,
+      "sig": "***"
+    }
+  ]
+}

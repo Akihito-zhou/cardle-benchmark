@@ -1,0 +1,107 @@
+{
+  "schema": "cardle_case_v1",
+  "record_id": "gold_bidirectional::remove_constraint::go::adjacent_lane_blocked::scene-0011:f63865b7bef54908b12800e1de56cdf4::bd_remove_adjacent_lane_blocked",
+  "sample_id": "scene-0011:f63865b7bef54908b12800e1de56cdf4",
+  "scene_name": "scene-0011",
+  "condition_id": "M_B3_compact_role_graph",
+  "is_masked": true,
+  "front_images": {
+    "resolve_by_sample_token": "f63865b7bef54908b12800e1de56cdf4",
+    "cameras": [
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT",
+      "CAM_FRONT_RIGHT"
+    ],
+    "note": "Frames are NOT shipped; resolve against a local nuScenes installation by sample token."
+  },
+  "factual_action": "act_2",
+  "semantic_factual_action": "yield",
+  "masked_state": {
+    "ego_action": "act_2",
+    "v1": false,
+    "v2": "val_1",
+    "v3": "val_1",
+    "v4": false,
+    "v5": "val_3",
+    "v6": "val_3",
+    "v7": true,
+    "v8": true,
+    "v9": "val_4"
+  },
+  "semantic_state": {
+    "ego_action": "yield",
+    "front_obstacle_presence": false,
+    "scene_location": "singapore-onenorth",
+    "traffic_sign_state": "none",
+    "two_wheeler_presence": false,
+    "vehicle_density": "medium",
+    "traffic_light_state": "none",
+    "adjacent_lane_blocked": true,
+    "pedestrian_presence": true,
+    "pedestrian_crossing_status": "crossing"
+  },
+  "roles": {
+    "primary_factors": [
+      "v7"
+    ],
+    "contextual_factors": [
+      "v2",
+      "v8",
+      "v5"
+    ]
+  },
+  "intervention": {
+    "variable": "v7",
+    "semantic_variable": "adjacent_lane_blocked",
+    "source_value": true,
+    "target_value": false,
+    "coupled_updates": {
+      "ego_action": "act_3"
+    },
+    "id": "bd_remove_adjacent_lane_blocked"
+  },
+  "expected": {
+    "cf_action": "act_3",
+    "semantic_cf_action": "go",
+    "effect": "must_change",
+    "changed_factors": [
+      "v7",
+      "ego_action"
+    ],
+    "preserved_factors": [
+      "v1",
+      "v9",
+      "v8",
+      "v2",
+      "v6",
+      "v3",
+      "v4",
+      "v5"
+    ],
+    "graph_gate": "can_change"
+  },
+  "model_outputs": {
+    "qwen3vl_8b": {
+      "pred_cf_action": "act_3",
+      "semantic_pred_cf_action": "go",
+      "pred_effect": "must_change",
+      "changed_factors": [
+        "ego_action",
+        "v7"
+      ],
+      "used_graph_gate": "can_change",
+      "rationale": "Intervention sets v7 to false, which by action rule v7: false->clear, and since v7 is the primary action-relevant variable and gate allows changing ego action, ego_action becomes act_3 (default).",
+      "parse_error": false
+    }
+  },
+  "audit": {
+    "qwen3vl_8b": {
+      "available": true,
+      "parse_error": false,
+      "action_correct": true,
+      "effect_correct": true,
+      "factors_correct": true,
+      "overall_correct": true
+    }
+  }
+}

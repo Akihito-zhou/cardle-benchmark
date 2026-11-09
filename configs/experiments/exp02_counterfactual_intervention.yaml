@@ -1,0 +1,87 @@
+experiment:
+  id: exp02_counterfactual_intervention
+  description: >
+    Exp02 first-round counterfactual intervention consistency over Exp01
+    formal50 graph records. This run only includes rule-based C0/C1 conditions;
+    direct and graph-conditioned VLM prompting are deferred until the symbolic
+    intervention set is stable.
+  output_subdir: exp02_counterfactual_intervention_v1
+  records_filename: records.jsonl
+  summary_filename: summary.json
+  resolved_config_filename: resolved_config.yaml
+  experiment_summary_filename: summary.json
+
+gold_labels:
+  id: formal_gold_v1
+  annotations_dir: resources/annotations/formal_gold_v1/final
+  manifest: resources/annotations/formal_gold_v1/manifest.json
+
+exp01_records:
+  id: exp01_internvl35_2b_formal50_v2_A0_perception_prefill
+  path: artifacts/runs/exp01_internvl35_2b_formal50_v2/A0_perception_prefill/records.jsonl
+
+naming:
+  artifact_root: artifacts/runs/exp02_counterfactual_intervention_v1
+  intervention_set_pattern: intervention_sets/{set_id}.records.jsonl
+  condition_pattern: "{condition_id}/records.jsonl"
+  condition_ids:
+    - C0_rule_oracle_gold_graph_clean
+    - C1_rule_engine_vlm_graph_clean
+    - C2_direct_vlm_vlm_graph_clean
+    - C3_natural_graph_vlm_graph_clean
+    - C3_graph_conditioned_vlm_graph_clean
+    - C3_shuffled_role_graph_vlm_graph_clean
+
+intervention_sets:
+  - id: gold_graph_clean
+    description: Gold variable state with human-reviewed intervention labels.
+    graph_source: gold
+    sample_policy: all_gold
+    exclude_noop_interventions: true
+    exclude_unknown_effects: true
+    exclude_partial_primary_interventions: true
+
+  - id: vlm_graph_clean
+    description: Exp01 VLM-prefill graph records where factual action and primary factors match gold.
+    graph_source: vlm
+    sample_policy: vlm_action_primary_correct
+    exclude_noop_interventions: true
+    exclude_unknown_effects: true
+    exclude_partial_primary_interventions: true
+
+conditions:
+  - id: C0_rule_oracle_gold_graph_clean
+    description: Rule oracle applied to gold graph variables and gold interventions.
+    family: rule_oracle
+    graph_source: gold
+    intervention_set_id: gold_graph_clean
+
+  - id: C1_rule_engine_vlm_graph_clean
+    description: Rule engine applied to action/primary-correct Exp01 VLM graph variables.
+    family: rule_engine
+    graph_source: vlm
+    intervention_set_id: vlm_graph_clean
+
+  - id: C2_direct_vlm_vlm_graph_clean
+    description: Prompt export for direct VLM counterfactual reasoning without explicit graph serialization.
+    family: direct_vlm_counterfactual_prompt
+    graph_source: vlm
+    intervention_set_id: vlm_graph_clean
+
+  - id: C3_graph_conditioned_vlm_graph_clean
+    description: Prompt export for role-graph-conditioned VLM counterfactual reasoning.
+    family: graph_conditioned_vlm_counterfactual_prompt
+    graph_source: vlm
+    intervention_set_id: vlm_graph_clean
+
+  - id: C3_natural_graph_vlm_graph_clean
+    description: Prompt export for natural-language graph-conditioned VLM counterfactual reasoning.
+    family: natural_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: vlm
+    intervention_set_id: vlm_graph_clean
+
+  - id: C3_shuffled_role_graph_vlm_graph_clean
+    description: Negative-control prompt export with shuffled causal roles and action gates.
+    family: shuffled_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: vlm
+    intervention_set_id: vlm_graph_clean

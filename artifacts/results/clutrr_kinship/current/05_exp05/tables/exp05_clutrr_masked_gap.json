@@ -1,0 +1,231 @@
+{
+  "run": "artifacts/results/clutrr_kinship/current/05_exp05/runs/exp05_clutrr_kinship_core250_masked_track_20260626",
+  "rows": [
+    {
+      "model": "Qwen3-VL-8B",
+      "label": "qwen3vl_8b",
+      "n": 250,
+      "M_B2a": 0.032,
+      "M_B3": 0.78,
+      "M_B6": 0.076,
+      "gap": 0.748,
+      "parse_B2a": 0.392,
+      "parse_B3": 0.836,
+      "mcnemar_discordant_b_c": [
+        0,
+        187
+      ],
+      "mcnemar_p": 0.0
+    },
+    {
+      "model": "VARCO-14B",
+      "label": "varco2_14b",
+      "n": 250,
+      "M_B2a": 0.328,
+      "M_B3": 0.708,
+      "M_B6": 0.136,
+      "gap": 0.38,
+      "parse_B2a": 0.932,
+      "parse_B3": 0.904,
+      "mcnemar_discordant_b_c": [
+        19,
+        114
+      ],
+      "mcnemar_p": 0.0
+    },
+    {
+      "model": "Gemma-3-12B",
+      "label": "gemma3_12b",
+      "n": 250,
+      "M_B2a": 0.224,
+      "M_B3": 0.584,
+      "M_B6": 0.22,
+      "gap": 0.36,
+      "parse_B2a": 0.964,
+      "parse_B3": 0.96,
+      "mcnemar_discordant_b_c": [
+        24,
+        114
+      ],
+      "mcnemar_p": 0.0
+    },
+    {
+      "model": "InternVL3.5-8B",
+      "label": "internvl35_8b",
+      "n": 250,
+      "M_B2a": 0.252,
+      "M_B3": 0.708,
+      "M_B6": 0.26,
+      "gap": 0.456,
+      "parse_B2a": 0.988,
+      "parse_B3": 0.992,
+      "mcnemar_discordant_b_c": [
+        16,
+        130
+      ],
+      "mcnemar_p": 0.0
+    },
+    {
+      "model": "GPT-5.4",
+      "label": "gpt54",
+      "n": 250,
+      "M_B2a": 0.02,
+      "M_B3": 0.964,
+      "M_B6": 0.184,
+      "gap": 0.944,
+      "parse_B2a": 0.384,
+      "parse_B3": 1.0,
+      "mcnemar_discordant_b_c": [
+        0,
+        236
+      ],
+      "mcnemar_p": 0.0
+    },
+    {
+      "model": "Claude-Sonnet-4.6",
+      "label": "sonnet46",
+      "n": 250,
+      "M_B2a": 0.252,
+      "M_B3": 0.952,
+      "M_B6": 0.18,
+      "gap": 0.7,
+      "parse_B2a": 1.0,
+      "parse_B3": 1.0,
+      "mcnemar_discordant_b_c": [
+        1,
+        176
+      ],
+      "mcnemar_p": 0.0
+    },
+    {
+      "model": "Gemini-3.1-Pro",
+      "label": "gemini31pro",
+      "n": 250,
+      "M_B2a": 0.228,
+      "M_B3": 0.992,
+      "M_B6": 0.18,
+      "gap": 0.764,
+      "parse_B2a": 1.0,
+      "parse_B3": 1.0,
+      "mcnemar_discordant_b_c": [
+        0,
+        191
+      ],
+      "mcnemar_p": 0.0
+    }
+  ],
+  "by_length": [
+    {
+      "model": "Qwen3-VL-8B",
+      "length": 3,
+      "n": 93,
+      "M_B2a": 0.032,
+      "M_B3": 0.946,
+      "gap": 0.914
+    },
+    {
+      "model": "Qwen3-VL-8B",
+      "length": 4,
+      "n": 157,
+      "M_B2a": 0.032,
+      "M_B3": 0.682,
+      "gap": 0.65
+    },
+    {
+      "model": "VARCO-14B",
+      "length": 3,
+      "n": 93,
+      "M_B2a": 0.333,
+      "M_B3": 0.817,
+      "gap": 0.484
+    },
+    {
+      "model": "VARCO-14B",
+      "length": 4,
+      "n": 157,
+      "M_B2a": 0.325,
+      "M_B3": 0.643,
+      "gap": 0.318
+    },
+    {
+      "model": "Gemma-3-12B",
+      "length": 3,
+      "n": 93,
+      "M_B2a": 0.204,
+      "M_B3": 0.613,
+      "gap": 0.409
+    },
+    {
+      "model": "Gemma-3-12B",
+      "length": 4,
+      "n": 157,
+      "M_B2a": 0.236,
+      "M_B3": 0.567,
+      "gap": 0.331
+    },
+    {
+      "model": "InternVL3.5-8B",
+      "length": 3,
+      "n": 93,
+      "M_B2a": 0.269,
+      "M_B3": 0.892,
+      "gap": 0.624
+    },
+    {
+      "model": "InternVL3.5-8B",
+      "length": 4,
+      "n": 157,
+      "M_B2a": 0.242,
+      "M_B3": 0.599,
+      "gap": 0.357
+    },
+    {
+      "model": "GPT-5.4",
+      "length": 3,
+      "n": 93,
+      "M_B2a": 0.011,
+      "M_B3": 1.0,
+      "gap": 0.989
+    },
+    {
+      "model": "GPT-5.4",
+      "length": 4,
+      "n": 157,
+      "M_B2a": 0.025,
+      "M_B3": 0.943,
+      "gap": 0.917
+    },
+    {
+      "model": "Claude-Sonnet-4.6",
+      "length": 3,
+      "n": 93,
+      "M_B2a": 0.301,
+      "M_B3": 0.989,
+      "gap": 0.688
+    },
+    {
+      "model": "Claude-Sonnet-4.6",
+      "length": 4,
+      "n": 157,
+      "M_B2a": 0.223,
+      "M_B3": 0.93,
+      "gap": 0.707
+    },
+    {
+      "model": "Gemini-3.1-Pro",
+      "length": 3,
+      "n": 93,
+      "M_B2a": 0.28,
+      "M_B3": 1.0,
+      "gap": 0.72
+    },
+    {
+      "model": "Gemini-3.1-Pro",
+      "length": 4,
+      "n": 157,
+      "M_B2a": 0.197,
+      "M_B3": 0.987,
+      "gap": 0.79
+    }
+  ]
+}

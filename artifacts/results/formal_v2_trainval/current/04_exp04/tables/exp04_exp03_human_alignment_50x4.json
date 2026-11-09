@@ -1,0 +1,94 @@
+{
+  "n_paired_records": 200,
+  "annotators": [
+    "A",
+    "B"
+  ],
+  "scale": "0-2 ordinal",
+  "iaa": [
+    {
+      "dimension": "human_correctness",
+      "n_paired": 200,
+      "raw_agreement": 0.93,
+      "cohen_kappa": 0.7774,
+      "linear_weighted_kappa": 0.8353,
+      "quadratic_weighted_kappa": 0.8916,
+      "mean_A": 1.73,
+      "mean_B": 1.77
+    },
+    {
+      "dimension": "human_usefulness",
+      "n_paired": 200,
+      "raw_agreement": 0.915,
+      "cohen_kappa": 0.6758,
+      "linear_weighted_kappa": 0.7503,
+      "quadratic_weighted_kappa": 0.8205,
+      "mean_A": 1.77,
+      "mean_B": 1.82
+    },
+    {
+      "dimension": "human_causal_faithfulness",
+      "n_paired": 200,
+      "raw_agreement": 0.895,
+      "cohen_kappa": 0.5674,
+      "linear_weighted_kappa": 0.635,
+      "quadratic_weighted_kappa": 0.6955,
+      "mean_A": 1.785,
+      "mean_B": 1.83
+    }
+  ],
+  "per_condition": [
+    {
+      "condition": "C0_direct_scene_advice",
+      "n_records": 50,
+      "n_ratings": 100,
+      "human_correctness_mean": 1.46,
+      "human_usefulness_mean": 1.57,
+      "human_causal_faithfulness_mean": 1.6
+    },
+    {
+      "condition": "C1_structured_state_advice",
+      "n_records": 50,
+      "n_ratings": 100,
+      "human_correctness_mean": 1.54,
+      "human_usefulness_mean": 1.66,
+      "human_causal_faithfulness_mean": 1.69
+    },
+    {
+      "condition": "C2_graph_conditioned_advice",
+      "n_records": 50,
+      "n_ratings": 100,
+      "human_correctness_mean": 2.0,
+      "human_usefulness_mean": 1.99,
+      "human_causal_faithfulness_mean": 1.99
+    },
+    {
+      "condition": "C3_graph_trace_advice",
+      "n_records": 50,
+      "n_ratings": 100,
+      "human_correctness_mean": 2.0,
+      "human_usefulness_mean": 1.96,
+      "human_causal_faithfulness_mean": 1.95
+    }
+  ],
+  "human_vs_automatic": {
+    "human_correctness_vs_auto_consistency": {
+      "point_biserial_r": 0.865,
+      "mean_when_0": 0.837,
+      "n_0": 43,
+      "mean_when_1": 2.0,
+      "n_1": 157
+    },
+    "human_faithfulness_vs_chain_completeness": {
+      "spearman_r": -0.1021,
+      "pearson_r": -0.117
+    },
+    "human_faithfulness_vs_graph_contradiction": {
+      "point_biserial_r": -0.6495,
+      "mean_when_0": 1.965,
+      "n_0": 159,
+      "mean_when_1": 1.195,
+      "n_1": 41
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "run": "artifacts/results/metaqa_2hop/current/05_exp05/runs/exp05_metaqa_2hop_core250_masked_track_20260625",
+  "rows": [
+    {
+      "model": "Qwen3-VL-8B",
+      "label": "qwen3vl_8b",
+      "n": 250,
+      "M_B2a": 0.224,
+      "M_B3": 0.864,
+      "M_B6": 0.28,
+      "gap": 0.64,
+      "mcnemar_discordant_b_c": [
+        2,
+        162
+      ],
+      "mcnemar_p": 0.0
+    },
+    {
+      "model": "VARCO-14B",
+      "label": "varco2_14b",
+      "n": 250,
+      "M_B2a": 0.228,
+      "M_B3": 0.92,
+      "M_B6": 0.148,
+      "gap": 0.692,
+      "mcnemar_discordant_b_c": [
+        1,
+        174
+      ],
+      "mcnemar_p": 0.0
+    },
+    {
+      "model": "Gemma-3-12B",
+      "label": "gemma3_12b",
+      "n": 250,
+      "M_B2a": 0.216,
+      "M_B3": 0.828,
+      "M_B6": 0.256,
+      "gap": 0.612,
+      "mcnemar_discordant_b_c": [
+        3,
+        156
+      ],
+      "mcnemar_p": 0.0
+    },
+    {
+      "model": "InternVL3.5-8B",
+      "label": "internvl35_8b",
+      "n": 250,
+      "M_B2a": 0.236,
+      "M_B3": 0.596,
+      "M_B6": 0.312,
+      "gap": 0.36,
+      "mcnemar_discordant_b_c": [
+        7,
+        97
+      ],
+      "mcnemar_p": 0.0
+    },
+    {
+      "model": "GPT-5.4",
+      "label": "gpt54",
+      "n": 250,
+      "M_B2a": 0.22,
+      "M_B3": 1.0,
+      "M_B6": 0.212,
+      "gap": 0.78,
+      "mcnemar_discordant_b_c": [
+        0,
+        195
+      ],
+      "mcnemar_p": 0.0
+    },
+    {
+      "model": "Claude-Sonnet-4.6",
+      "label": "sonnet46",
+      "n": 250,
+      "M_B2a": 0.204,
+      "M_B3": 1.0,
+      "M_B6": 0.276,
+      "gap": 0.796,
+      "mcnemar_discordant_b_c": [
+        0,
+        199
+      ],
+      "mcnemar_p": 0.0
+    },
+    {
+      "model": "Gemini-3.1-Pro",
+      "label": "gemini31pro",
+      "n": 250,
+      "M_B2a": 0.256,
+      "M_B3": 1.0,
+      "M_B6": 0.084,
+      "gap": 0.744,
+      "mcnemar_discordant_b_c": [
+        0,
+        186
+      ],
+      "mcnemar_p": 0.0
+    }
+  ]
+}

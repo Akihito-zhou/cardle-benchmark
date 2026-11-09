@@ -1,0 +1,4 @@
+model,model_key,n_action_changing,follow_changed_rate,keep_earlier_rate,other_rate
+GPT-5.4,gpt54,180,1.0000,0.0000,0.0000
+Claude-Sonnet-4.6,sonnet46,180,1.0000,0.0000,0.0000
+Gemini-3.1-Pro,gemini31pro,180,1.0000,0.0000,0.0000

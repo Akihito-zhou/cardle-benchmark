@@ -1,0 +1,142 @@
+experiment:
+  id: exp02_counterfactual_intervention_v2
+  description: >
+    Two-track Exp02 design: Track A isolates graph-conditioned reasoning with
+    gold graph states; Track B evaluates the end-to-end setting using Exp01
+    VLM-generated graph states.
+  output_subdir: current/exp02_counterfactual_intervention_v2_pilot
+  records_filename: records.jsonl
+  summary_filename: summary.json
+  resolved_config_filename: resolved_config.yaml
+  experiment_summary_filename: summary.json
+
+gold_labels:
+  id: formal_gold_v1
+  annotations_dir: resources/annotations/formal_gold_v1/final
+  manifest: resources/annotations/formal_gold_v1/manifest.json
+
+exp01_records:
+  id: exp01_formal_gold_v1_pilot_G1_2b_prefill_layered_graph
+  path: artifacts/results/formal_v2_trainval/current/01_exp01/runs/exp01_graph_construction_formal_gold_v1_pilot/G1_2b_prefill_layered_graph/records.jsonl
+
+naming:
+  artifact_root: artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_counterfactual_intervention_v2_pilot
+  intervention_set_pattern: intervention_sets/{set_id}.records.jsonl
+  condition_pattern: "{condition_id}/records.jsonl"
+  track_ids:
+    - TA_gold_graph_reasoning
+    - TB_vlm_graph_end_to_end
+
+intervention_sets:
+  - id: gold_graph_all
+    description: Human-reviewed gold variable state with frozen gold interventions.
+    graph_source: gold
+    sample_policy: all_gold
+    exclude_noop_interventions: true
+    exclude_unknown_effects: true
+    exclude_partial_primary_interventions: true
+
+  - id: vlm_graph_clean
+    description: Exp01 2B layered graph records where factual action and primary factors match gold.
+    graph_source: vlm
+    sample_policy: vlm_action_primary_correct
+    exclude_noop_interventions: true
+    exclude_unknown_effects: true
+    exclude_partial_primary_interventions: true
+
+conditions:
+  - id: TA_gold_C0_rule_oracle
+    description: Track A oracle over gold graph state.
+    family: rule_oracle
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: TA_gold_C2_direct_state
+    description: Track A direct state prompt without graph serialization.
+    family: direct_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: TA_gold_C2_direct_matched
+    description: Track A matched-length direct prompt with no explicit graph.
+    family: direct_matched_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: TA_gold_C3_compact_role_graph
+    description: Track A compact role-graph prompt over gold graph state.
+    family: compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: TA_gold_C3_lite_role_graph
+    description: Track A lightweight role-gate prompt over gold graph state.
+    family: lite_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: TA_gold_C3_natural_graph
+    description: Track A natural-language graph prompt over gold graph state.
+    family: natural_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: TA_gold_C3_shuffled_compact_role_graph
+    description: Track A shuffled compact-role negative control.
+    family: shuffled_compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: TA_gold_C3_contradictory_compact_role_graph
+    description: Track A contradictory compact-role negative control.
+    family: contradictory_compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: gold
+    intervention_set_id: gold_graph_all
+
+  - id: TB_vlm_C1_rule_engine
+    description: Track B rule engine over action/primary-correct Exp01 2B graph state.
+    family: rule_engine
+    graph_source: vlm
+    intervention_set_id: vlm_graph_clean
+
+  - id: TB_vlm_C2_direct_state
+    description: Track B direct state prompt without graph serialization.
+    family: direct_vlm_counterfactual_prompt
+    graph_source: vlm
+    intervention_set_id: vlm_graph_clean
+
+  - id: TB_vlm_C2_direct_matched
+    description: Track B matched-length direct prompt with no explicit graph.
+    family: direct_matched_vlm_counterfactual_prompt
+    graph_source: vlm
+    intervention_set_id: vlm_graph_clean
+
+  - id: TB_vlm_C3_compact_role_graph
+    description: Track B compact role-graph prompt over Exp01 2B graph state.
+    family: compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: vlm
+    intervention_set_id: vlm_graph_clean
+
+  - id: TB_vlm_C3_lite_role_graph
+    description: Track B lightweight role-gate prompt over Exp01 2B graph state.
+    family: lite_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: vlm
+    intervention_set_id: vlm_graph_clean
+
+  - id: TB_vlm_C3_natural_graph
+    description: Track B natural-language graph prompt over Exp01 2B graph state.
+    family: natural_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: vlm
+    intervention_set_id: vlm_graph_clean
+
+  - id: TB_vlm_C3_shuffled_compact_role_graph
+    description: Track B shuffled compact-role negative control.
+    family: shuffled_compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: vlm
+    intervention_set_id: vlm_graph_clean
+
+  - id: TB_vlm_C3_contradictory_compact_role_graph
+    description: Track B contradictory compact-role negative control.
+    family: contradictory_compact_role_graph_conditioned_vlm_counterfactual_prompt
+    graph_source: vlm
+    intervention_set_id: vlm_graph_clean
