@@ -392,6 +392,12 @@ def main() -> int:
         agr, contra, path = (control_row(c, model) for c in ("Agr", "Contra", "PathCov"))
         require(table, f"{names[model]} & {cell(agr, 'source', False)} & {cell(agr)} & {cell(contra, 'source', False)} & {cell(contra)} & {cell(path, 'source', False)} & {cell(path)} \\\\")
 
+    labels = rows(EXP / "05_component_controls/tables/package_label_scene_level.csv")
+    for model, name in names.items():
+        follow = one(labels, contrast="follow_neutral_vs_labelled", model=model)
+        accuracy = one(labels, contrast="accuracy_labelled_vs_correct", model=model)
+        require(table, f"{name} & {cell(follow, 'source', False)} & {cell(follow)} & {cell(accuracy, 'source', False)} & {cell(accuracy)} \\\\")
+
     table_labels = set(re.findall(r"\\label\{(tab:s\d+)\}", tex))
     if table_labels != {f"tab:s{index}" for index in range(1, 10)}:
         raise AssertionError(f"unexpected supplementary table labels: {sorted(table_labels)}")

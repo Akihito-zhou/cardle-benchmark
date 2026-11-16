@@ -157,7 +157,7 @@ code names in sections 1–7 remain correct.
 | **rules only** | masked case + action rules | `M_B2b_state_plus_rules` |
 | **correct package** | rules + reviewed graph + reading instructions | `M_B3_compact_role_graph` |
 | **changed package** | same, with the deciding role/gate altered | `M_B6_contradictory_compact_role_graph` |
-| **same-scene role pairs** (fig. "minimal pairs") | scene fixed, role flipped | `M_B8_minimal_pair_role_graph` |
+| **role pairs** (earlier drafts: "same-scene role pairs", "minimal pairs") | scene fixed, role and gate of the changed variable flipped; only that variable's rule supplied | `M_B8_minimal_pair_role_graph` |
 | **rule rewrite** (fig. "anti-prior") | one action rule replaced | `A_B3_antiprior_masked` |
 
 Unmasked (familiar-label) counterparts drop the `M_` prefix: `B2a`, `B2b`, `B3`,

@@ -216,7 +216,7 @@ Graph agreement & 1.60 & 1.69 & 1.99 & 1.95 & 0.696 \\
 \midrule
 \multicolumn{5}{@{}l}{Automatic action agreement vs. human correctness, point-biserial $r$} & 0.865 \\
 \multicolumn{5}{@{}l}{Automatic contradiction vs. human graph agreement, point-biserial $r$} & -0.6495 \\
-\multicolumn{5}{@{}l}{Automatic path coverage vs. human graph agreement, Spearman $\rho_s$} & -0.1021 \\
+\multicolumn{5}{@{}l}{Automatic path coverage vs. human graph agreement, Spearman $r_s$} & -0.1021 \\
 \bottomrule
 \end{tabular}
 \caption{Human check on 200 responses from 50 selected InternVL3.5-8B records, with 50 responses per condition. Each of two annotators provides 200 ratings. The 50 records contain 17 go, 17 stop, and 16 yield actions and span all seven scene types and all seven change variables in the selected pool; C3 includes both successful and failure cases. Weighted $\kappa$ is quadratic weighted.}
@@ -272,6 +272,8 @@ Hosted responses without a recoverable answer were re-requested with a 4096-toke
 
 These controls change only how the package or advice view is written. They run on open-weight models only. Each control is compared with a rerun of its source condition from the same job (M-B3, M-B6, C2), so small differences from the frozen values in Table 2 and Table~S6 are rerun drift. Boolean-masked no-package and correct-package conditions were run in the same job. Edge-only conditions give no role list or gate: each variable points to an anonymous node that continues to the action only if the variable is action-relevant; the changed condition redirects that one edge.
 
+The changed package also differs from the correct one in a control label: its graph has a \texttt{control\_type} field set to \path{contradictory_action_gate}, and its gate reason names a flipped negative control. The flat and Boolean changed conditions inherit this label; the edge-only one has none. The label controls remove it from the changed package and add it to the correct package; prompts otherwise match their sources exactly. They ran in a later job with their own reruns of both sources, so the source columns differ slightly from those above. The reading was fixed before the job was submitted: the claim that Qwen3-VL-8B, VARCO-14B, and Qwen3-VL-32B follow the changed role and gate would be withdrawn for any of them whose following dropped significantly and fell below $0.5$ without the label. None did; VARCO-14B follows more without it. InternVL3.5-2B, for which the paper makes no following claim, follows less without it.
+
 \begin{table}[H]
 \centering
 \footnotesize
@@ -320,9 +322,28 @@ VARCO-14B & 1.000 & 1.000 & 0.000 & 0.000 & 0.827 & 0.803$^{*}$ \\
 Qwen3-VL-2B & 0.938 & 0.976$^{*}$ & 0.067 & 0.162$^{*}$ & 0.799 & 0.919$^{*}$ \\
 \bottomrule
 \end{tabular}
-\caption{Component controls. $^{*}$ marks a scene-level sign-flip $p<0.05$ against the comparison condition, unadjusted: the correct-package rerun for Flat lines and Edge-only, the changed-package rerun for Follow, the no-package condition for Package gain, the literal-Boolean correct-package rerun for the last column, and C2 for Exp3. Follow is the share of records whose parsed action equals the changed target. Gains can differ by $0.001$ from rounded columns.}
+
+\vspace{6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{Control label of the changed package (separate job)}} \\
+& \multicolumn{2}{c}{Follow on 180 action-changing records} & \multicolumn{2}{c}{Action accuracy, $n=312$} \\
+Model & Changed package & Label removed & Correct package & Label added \\
+\midrule
+Qwen3-VL-8B & 0.939 & 0.944 & 0.917 & 0.920 \\
+VARCO-14B & 0.833 & 0.883$^{*}$ & 0.913 & 0.920 \\
+Qwen3-VL-32B & 1.000 & 0.989 & 0.853 & 0.875$^{*}$ \\
+Gemma-3-12B & 0.744 & 0.756 & 0.651 & 0.663 \\
+InternVL3.5-8B & 0.133 & 0.183$^{*}$ & 0.699 & 0.696 \\
+InternVL3.5-2B & 0.472 & 0.339$^{*}$ & 0.561 & 0.577 \\
+Qwen3-VL-2B & 0.150 & 0.139 & 0.391 & 0.388 \\
+LLaVA-OV-7B & 0.150 & 0.139 & 0.058 & 0.074 \\
+\bottomrule
+\end{tabular}
+\caption{Component controls. $^{*}$ marks a scene-level sign-flip $p<0.05$ against the comparison condition, unadjusted: the correct-package rerun for Flat lines and Edge-only, the changed-package rerun for Follow, the no-package condition for Package gain, the literal-Boolean correct-package rerun for the last column, C2 for Exp3, and the same-job changed- and correct-package reruns for the label controls. Follow is the share of records whose parsed action equals the changed target. Gains can differ by $0.001$ from rounded columns.}
 \label{tab:s9}
 \sourcepath{artifacts/results/formal_v2_trainval/current/05_component_controls/tables/component_control_scene_level.csv}
+\sourcepath{artifacts/results/formal_v2_trainval/current/05_component_controls/tables/package_label_scene_level.csv}
 \end{table}
 
 \section*{Method details moved from the main text}
@@ -331,7 +352,9 @@ Qwen3-VL-2B & 0.938 & 0.976$^{*}$ & 0.067 & 0.162$^{*}$ & 0.799 & 0.919$^{*}$ \\
 
 \textbf{Reviewed roles.} The reviewer's factor set equals the rule-derived marks on 215 of the 312 Core records, and on 91 the reviewer kept only some of the factors whose rules fire.
 
-\textbf{Reviewed and changed targets.} In the 72 synthesized action-keeping records, $y_i^-=y_i^+$: in 50 the changed package marks the changed entry \textsf{affects} but another \textsf{affects} rule still fires, and in the other 22 the correct package marks it \textsf{affects} under the same condition while the changed package closes the gate. The protocol's phrase ``graph-action-relevant intervened variables'' also admits a reading in which only the changed entry counts; it changes the correct-package answer on 22 of these records, and all correct-package errors of GPT-5.4 (7) and Claude Sonnet 4.6 (5) follow that reading. For the 23 records whose reviewed action differs from the rule-derived action, $y_i^+$ (\texttt{go}) also follows from the rules, and $y_i^-$ keeps the stated reviewed action.
+\textbf{Reviewed and changed targets.} In the 72 synthesized action-keeping records, $y_i^-=y_i^+$: in 50 the changed package marks the changed variable \textsf{affects} but another \textsf{affects} rule still fires, and in the other 22 the correct package marks it \textsf{affects} under the same condition while the changed package closes the gate. The protocol's phrase ``graph-action-relevant intervened variables'' also admits a reading in which only the changed variable counts; it changes the correct-package answer on 22 of these records, and all correct-package errors of GPT-5.4 (7) and Claude Sonnet 4.6 (5) follow that reading. Prompts list the masked rules without the priority of the rule program, which decides $y_i^-$ on 4 records. The reviewed action equals the rule-derived action on 297 of the 312 Core records and 254 of the 262 Scale records; in the other 23, all annotated constraint removals, annotators chose \texttt{yield} where the rules give \texttt{stop} (one: \texttt{go}). For the 23 records whose reviewed action differs from the rule-derived action, $y_i^+$ (\texttt{go}) also follows from the rules, and $y_i^-$ keeps the stated reviewed action.
+
+\textbf{Advice-set changes.} In the advice set, 324 of the 581 changes remove a reviewed factor's constraint and 257 change vehicle density on records with no active factor, which keeps the action.
 
 \textbf{Targeted repair.} On Scale-1000, all 15 targeted recoveries come from the rule branch. On Core-500, asking again raises $\mathrm{Act}_m$ from $0.666$ to $0.728$.
 
