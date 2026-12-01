@@ -150,14 +150,17 @@ renders to an SVG/PNG (front-camera triplet, role graph, intervention, expected
 vs. model answer, audit flags) with no plotting dependencies:
 
 ```bash
-python tools/build_examples_gallery.py        # regenerate examples/ (real cases)
+python tools/build_examples_gallery.py        # regenerate examples/ (real cases; see note below)
 python tools/export_cases.py  --run-dir <condition_run_dir> --out data/cases/x
 python tools/render_case.py   --case data/cases/x/<record>.json \
     --model qwen3vl_8b --output case.svg --png
 ```
 
 See `examples/` for a curated gallery (correct graph use, graph ignored,
-prior-dominated failure, changed-package following). nuScenes frames are never
+prior-dominated failure, changed-package following). The prior-dominated cases
+come from anti-prior runs that are not shipped, so regenerating the gallery
+from this release rebuilds the other three groups and drops that one; the
+shipped files under `examples/` remain the reference. nuScenes frames are never
 redistributed — camera panels are placeholders unless you point `--frames` at a
 local nuScenes install.
 
@@ -236,10 +239,16 @@ ignore it?) re-scores the shipped `M-B6` runs with no new inference:
 
 ```bash
 python tools/build_exp02_corrupt_following.py   # 3-way: follow-corrupt / world-correct / other
-# On the 180 action-changing records that were first answered correctly,
-# Qwen3-VL-8B follows the changed package at 0.951; InternVL3.5-8B keeps the
-# earlier answer at 0.922. See Table S5 in supplementary.pdf.
+# Prints the split over all 180 action-changing records (e.g. Qwen3-VL-8B
+# follows the changed package at 0.956; InternVL3.5-8B keeps the earlier
+# answer at 0.789).
 ```
+
+The paper's values (Qwen3-VL-8B 0.951, InternVL3.5-8B 0.922; Table S5) use the
+subset of those records that the model first answered correctly with the
+correct package (162 and 153 records). They are in
+`supplementary/source_data/exp02_directed_transitions.csv` and are checked by
+`python tools/verify_supplementary.py`.
 
 The Exp04 human-review analysis recomputes directly from the shipped scored
 review sheets:
@@ -396,6 +405,7 @@ and the nuScenes dataset.
   booktitle = {Proceedings of the 20th ACM International Conference on Web Search and Data Mining (WSDM '27)},
   year      = {2027},
   address   = {Hong Kong},
-  publisher = {ACM}
+  publisher = {ACM},
+  doi       = {10.1145/3862322.3863524}
 }
 ```

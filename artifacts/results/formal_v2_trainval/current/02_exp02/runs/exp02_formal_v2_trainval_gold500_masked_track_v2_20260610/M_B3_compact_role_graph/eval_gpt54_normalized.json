@@ -16284,6 +16284,6 @@
     }
   ],
   "prediction_field": "prediction",
-  "references_path": "/Users/aki/Desktop/research/artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_masked_track_v2_20260610/M_B3_compact_role_graph/records.jsonl",
-  "predictions_path": "/Users/aki/Desktop/research/artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_masked_track_v2_20260610/M_B3_compact_role_graph/predictions_gpt54.jsonl"
+  "references_path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_masked_track_v2_20260610/M_B3_compact_role_graph/records.jsonl",
+  "predictions_path": "artifacts/results/formal_v2_trainval/current/02_exp02/runs/exp02_formal_v2_trainval_gold500_masked_track_v2_20260610/M_B3_compact_role_graph/predictions_gpt54.jsonl"
 }

@@ -26,7 +26,6 @@ keywords:
   - driving scenes
   - vision-language models
   - benchmark evaluation
-# TODO: add orcid: "https://orcid.org/..." for each author.
 authors:
   - family-names: "Zhou"
     given-names: "Bin"
@@ -57,4 +56,4 @@ preferred-citation:
   publisher:
     name: "ACM"
   year: 2027
-  # TODO: add doi and pages once ACM assigns them.
+  doi: "10.1145/3862322.3863524"

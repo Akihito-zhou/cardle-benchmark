@@ -49,7 +49,6 @@ dev = ["ipykernel>=7.2", "jupyterlab>=4.5"]
 cardle = "cardle.cli.main:main"
 
 [project.urls]
-# TODO: restore the de-anonymized repository URL on publication (anonymized for review).
 Repository = "https://github.com/Akihito-zhou/cardle-benchmark"
 
 [tool.setuptools]
