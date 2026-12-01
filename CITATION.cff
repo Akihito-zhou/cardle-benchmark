@@ -30,22 +30,28 @@ authors:
   - family-names: "Zhou"
     given-names: "Bin"
     affiliation: "Kyushu University"
+    orcid: "https://orcid.org/0009-0006-0095-8472"
   - family-names: "Mine"
     given-names: "Tsunenori"
     affiliation: "Kyushu University"
+    orcid: "https://orcid.org/0000-0002-7462-8074"
   - family-names: "Arakawa"
     given-names: "Yutaka"
     affiliation: "Kyushu University"
+    orcid: "https://orcid.org/0000-0002-7156-9160"
 preferred-citation:
   type: conference-paper
   title: "CARDLE: A Prior-Controlled Benchmark for Verifying Supplied Structure Use in Graph-Conditioned Driving VLMs"
   authors:
     - family-names: "Zhou"
       given-names: "Bin"
+      orcid: "https://orcid.org/0009-0006-0095-8472"
     - family-names: "Mine"
       given-names: "Tsunenori"
+      orcid: "https://orcid.org/0000-0002-7462-8074"
     - family-names: "Arakawa"
       given-names: "Yutaka"
+      orcid: "https://orcid.org/0000-0002-7156-9160"
   collection-title: "Proceedings of the 20th ACM International Conference on Web Search and Data Mining (WSDM '27)"
   conference:
     name: "WSDM '27"
